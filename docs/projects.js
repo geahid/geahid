@@ -1,9 +1,8 @@
 // External destinations come from GitHub Pages metadata, project homepages and case-study READMEs.
-const portfolioUrl = "https://geahid.github.io/geahid/";
+
 const published = {
-  "academic-compilation": "https://academic-compilation.vercel.app/",
   "geahid.github.io": "https://geahid.github.io/",
-  geahid: portfolioUrl,
+  geahid: "index.html#portfolio",
 };
 for (const repo of [
   "armina-portfolio",
@@ -26,6 +25,8 @@ const systems = [
 function views(repo) {
   const week = Number(repo.match(/^WST-WEEK(\d+)-LAB$/)?.[1]);
   const study = Number(repo.match(/^CASE-STUDY-(\d)$/)?.[1]);
+  if (repo === "academic-compilation")
+    return [["Current archive", "index.html#overview"]];
   if (published[repo]) return [["Live view", published[repo]]];
   if (study)
     return [
@@ -41,8 +42,7 @@ function views(repo) {
     return [[week === 17 ? "Checklist" : "Try demo", `demo.html?week=${week}`]];
   if (repo === "ALL-LAB") return [["Week 9 demo", "demo.html?week=9"]];
   if (repo === "WST-ADS-ITB-26-27") return [["Course index", "course.html"]];
-  if (repo === "WST-COMPILED")
-    return [["Lab index", "index.html?group=labs#projects"]];
+  if (repo === "WST-COMPILED") return [["Lab index", "index.html#activities"]];
   return [];
 }
 // One entry per public repository: name, display title, collection, summary, technologies, optional cover.
@@ -52,7 +52,7 @@ const projects = [
     "academic-compilation",
     "Academic Compilation",
     "Web apps",
-    "A searchable home for coursework, with file storage and an admin workspace.",
+    "The original coursework archive project with file storage and an admin workspace.",
     "Next.js · TypeScript · Supabase",
     "academic",
   ],

@@ -312,3 +312,8 @@ if (
   project.views.some(([, path]) => path === "demo.html" + location.search)
 )
   show();
+if (study)
+  document.querySelectorAll('a[href="index.html#activities"]').forEach((a) => {
+    a.href = "index.html#case-studies";
+    a.textContent = "← Case studies";
+  });

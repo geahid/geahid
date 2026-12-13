@@ -14,7 +14,7 @@ const groupNames = {
   "Study tools": "Study tools",
   Personal: "Personal sites and portfolios",
 };
-const site = "https://geahid.github.io/geahid/";
+const site = "https://2450114.techxp.me/";
 function links(p) {
   return (
     p.views
@@ -40,7 +40,7 @@ I'm **Geahid Sungka Agao**, a BS Information Technology student at **Cotabato St
 
 Outside of programming, I work on photography, film editing and post-production.
 
-**[Open my interactive portfolio](${site})** · [All activities and case studies](${site}course.html)
+**[Academic compilation](${site})** · [Activities](${site}#activities) · [Quizzes](${site}#quizzes) · [Portfolio](${site}#portfolio) · [Case studies](${site}#case-studies)
 
 ## Featured projects
 
@@ -49,7 +49,7 @@ ${featured.map(() => ":---").join(" | ")}
 ${featured.map((p) => `**[${p.title}](${p.url})**`).join(" | ")}
 ${featured.map((p) => p.stack).join(" | ")}
 
-[Academic Compilation on Vercel](https://academic-compilation.vercel.app) · [Week 18 deployment checklist](DEPLOY.md) · [Mobile performance results](week18/performance.md)
+[Week 18 deployment checklist](DEPLOY.md) · [Mobile performance results](week18/performance.md)
 
 ## Project archive
 
@@ -61,7 +61,7 @@ ${groups.join("\n\n")}
 
 ## Interactive portfolio
 
-[Portfolio source](docs/) · [Run locally or publish with GitHub Pages](PORTFOLIO.md) · [All repositories](https://github.com/geahid?tab=repositories)
+[Portfolio source](docs/) · [Run locally or deploy to TechXP](PORTFOLIO.md) · [All repositories](https://github.com/geahid?tab=repositories)
 `;
 if (process.argv.includes("--check")) {
   if (fs.readFileSync(readme, "utf8") !== profile)
