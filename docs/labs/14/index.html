@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Week 14 L1 - Canvas & SVG</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a href="../../index.html#projects">← Portfolio</a> · <a href="https://github.com/geahid/WST-WEEK14-LAB">Week 14 source</a>
+  <h1>Canvas &amp; SVG</h1>
+
+  <section>
+    <h2>1. Inline SVG (hover to change colour)</h2>
+    <p class="btn">
+      <svg class="icon" viewBox="0 0 24 24" role="img">
+        <title>Home</title>
+        <path d="M12 3 L2 12 H5 V21 H10 V15 H14 V21 H19 V12 H22 Z"/>
+      </svg>
+      Home
+    </p>
+    <p class="btn">
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="12" cy="12" r="9"/>
+      </svg>
+      Decorative icon (hidden from screen readers)
+    </p>
+  </section>
+
+  <section>
+    <h2>2. SVG as an image</h2>
+    <img src="logo.svg" width="80" height="80" alt="Teal circle with a white tick">
+    <p>Same file, but page CSS can't style it.</p>
+  </section>
+
+  <section>
+    <h2>3. Canvas shapes</h2>
+    <canvas id="shapes" width="400" height="150"></canvas>
+  </section>
+
+  <section>
+    <h2>4. Canvas animation</h2>
+    <canvas id="anim" width="400" height="150"></canvas>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>

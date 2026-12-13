@@ -1,3 +1,50 @@
+// External destinations come from GitHub Pages metadata, project homepages and case-study READMEs.
+const portfolioUrl = "https://geahid.github.io/geahid/";
+const published = {
+  "academic-compilation": "https://academic-compilation.vercel.app/",
+  "geahid.github.io": "https://geahid.github.io/",
+  geahid: portfolioUrl,
+};
+for (const repo of [
+  "armina-portfolio",
+  "geahid-portfolio",
+  "LoveCount",
+  "Quantitative",
+  "REVIEWER",
+  "WST-WEEK2-LAB",
+  "WST-WEEK3-LAB",
+  "WST-WEEK6-LAB",
+])
+  published[repo] = `https://geahid.github.io/${repo}/`;
+const systems = [
+  "equipment",
+  "activity-registration",
+  "employee",
+  "vehicle-rental",
+  "service",
+];
+function views(repo) {
+  const week = Number(repo.match(/^WST-WEEK(\d+)-LAB$/)?.[1]);
+  const study = Number(repo.match(/^CASE-STUDY-(\d)$/)?.[1]);
+  if (published[repo]) return [["Live view", published[repo]]];
+  if (study)
+    return [
+      ["Try demo", `demo.html?case=${study}`],
+      [
+        "TechXP",
+        `https://2450114.techxp.me/${systems[study - 1]}-system/index.php`,
+      ],
+    ];
+  if ([4, 13, 14].includes(week))
+    return [["Live view", `labs/${week}/index.html`]];
+  if (week)
+    return [[week === 17 ? "Checklist" : "Try demo", `demo.html?week=${week}`]];
+  if (repo === "ALL-LAB") return [["Week 9 demo", "demo.html?week=9"]];
+  if (repo === "WST-ADS-ITB-26-27") return [["Course index", "course.html"]];
+  if (repo === "WST-COMPILED")
+    return [["Lab index", "index.html?group=labs#projects"]];
+  return [];
+}
 // One entry per public repository: name, display title, collection, summary, technologies, optional cover.
 // Week 18 is served from the profile repo until the standalone lab has content.
 const projects = [
@@ -217,7 +264,7 @@ const projects = [
     "WST-COMPILED",
     "WST Compilation",
     "WST labs",
-    "A separate compilation of Web Systems Technologies work.",
+    "Portfolio quality improvements and an index of weekly activities.",
     "HTML · JavaScript",
   ],
   [
@@ -234,6 +281,7 @@ const projects = [
   summary,
   stack,
   cover,
+  views: views(repo),
   url:
     "https://github.com/geahid/" +
     (repo === "WST-WEEK18-LAB" ? "geahid/tree/main/week18" : repo),

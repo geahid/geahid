@@ -1,0 +1,9 @@
+body { font-family: Arial, sans-serif; max-width: 700px; margin: 0 auto; padding: 16px; }
+section { margin-bottom: 30px; }
+h2 { border-bottom: 1px solid #ccc; }
+
+.icon { width: 48px; height: 48px; fill: currentColor; }
+.btn { color: #444; }
+.btn:hover { color: crimson; }
+
+canvas { border: 1px solid #333; max-width: 100%; }

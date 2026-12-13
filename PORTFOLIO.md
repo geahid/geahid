@@ -17,3 +17,10 @@ Once merged, `README.md` is the GitHub profile on the public `geahid/geahid` rep
 3. Run `node scripts/profile.cjs` and `node scripts/profile.cjs --check`. Commit the updated catalog and README together. Node is only needed to regenerate the profile.
 
 The profile photo comes from [Geahid's student portfolio](https://github.com/geahid/geahid-portfolio). The illustrated covers and banner are original AI-generated artwork, not application screenshots. Inter and Space Grotesk are self-hosted under the licenses in `docs/assets/`.
+
+## What the view links open
+
+- [Course index](https://geahid.github.io/geahid/course.html): one page with all 17 weekly projects and five case studies. The empty WST & ADS course placeholder points to this index, not a separate deployment. The WST-COMPILED index file contains Node tooling rather than a browser application, so its lab index opens the filtered portfolio. ALL-LAB links to the Week 9 companion.
+- **Live view** opens the listed site or static lab. Weeks 4, 13 (gallery), and 14 (canvas) are adapted from the corresponding public labs in `docs/labs/`; Week 4 replaces placeholder navigation with local section links and sample event details.
+- **Try demo** opens an interactive, in-memory illustration of the exercise, not the PHP implementation. Week 17 provides a local checklist. Security labs do not publish vulnerable code. Case studies include create, view, edit and delete using fictional data. Reload to reset.
+- **TechXP** opens the original deployment address documented by each case study. Availability and database connections must be checked on the host. GitHub Pages does not serve PHP. **Source** opens the original GitHub code or, for Week 18, the working project folder.

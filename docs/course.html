@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Course index | Geahid</title>
+    <link rel="icon" href="assets/mark.svg" />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="demo.css" />
+    <script src="projects.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="bar wrap">
+        <a class="brand" href="index.html"
+          ><img
+            src="assets/mark.svg"
+            width="33"
+            height="28"
+            alt=""
+          />geahid<span>.</span></a
+        ><a href="index.html#projects">← Projects</a>
+      </div>
+    </header>
+    <main class="wrap">
+      <div class="eyebrow">ITB · 2026–27</div>
+      <h1>Course index</h1>
+      <p>
+        Web Systems Technologies · Weeks 2–18 and five database case studies.
+        Browser demos are interactive samples, not the original PHP servers.
+      </p>
+      <div id="stage"></div>
+      <script>
+        const course = document.getElementById("stage");
+        for (const type of ["WST-WEEK", "CASE-STUDY"]) {
+          const heading = document.createElement("h2");
+          heading.textContent =
+            type === "WST-WEEK" ? "Weekly activities" : "Case studies";
+          course.append(heading);
+          const items = projects
+            .filter((p) => p.repo.startsWith(type))
+            .sort((a, b) =>
+              a.repo.localeCompare(b.repo, "en", { numeric: true }),
+            );
+          for (const item of items) {
+            const row = document.createElement("div");
+            row.className = "project-links";
+            const title = document.createElement("h3");
+            title.textContent =
+              item.repo === "WST-WEEK18-LAB"
+                ? "Week 18 · Campus Ledger"
+                : item.title;
+            row.append(title);
+            for (const [label, href] of [...item.views, ["Source", item.url]]) {
+              const link = document.createElement("a");
+              link.textContent = label;
+              link.href = href;
+              row.append(link);
+            }
+            course.append(row);
+          }
+        }
+      </script>
+    </main>
+  </body>
+</html>

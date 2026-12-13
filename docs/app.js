@@ -38,17 +38,29 @@ for (const button of document.querySelectorAll(".views button")) {
 }
 function card(project) {
   const { title, group, cover, summary, stack, url, repo } = project;
-  const link = document.createElement("a");
+  const link = document.createElement("article");
   link.className = "card";
-  link.href = url;
-  link.title = `Open ${title} on GitHub`;
+  link.tabIndex = -1;
   const art = cover
     ? `<img width="800" height="320" loading="lazy" src="assets/${cover}.webp" alt="">`
     : `<div class="tile theme${collections.indexOf(group)}" aria-hidden="true"><b>${repo.match(/WEEK(\d+)/)?.[1] || ["", "WST", "CS" + repo.slice(-1), "&lt;/&gt;", "Aa", "@"][collections.indexOf(group)]}</b></div>`;
-  link.innerHTML = `${art}<div class="copy"><div class="row"><h3></h3><svg aria-hidden="true"><use href="#arrow"/></svg></div><p></p><small></small></div>`;
+  link.innerHTML = `${art}<div class="copy"><div class="row"><h3></h3></div><p></p><small></small></div>`;
   link.querySelector("h3").textContent = title;
   link.querySelector("p").textContent = summary;
   link.querySelector("small").textContent = stack;
+  const actions = document.createElement("div");
+  actions.className = "project-links";
+  for (const [label, href] of [...project.views, ["Source", url]]) {
+    const a = document.createElement("a");
+    a.href = href;
+    a.target = "_blank";
+    a.rel = "noopener noreferrer";
+    a.textContent = label;
+    a.setAttribute("aria-label", `${label}: ${title} (new tab)`);
+    actions.append(a);
+  }
+  if (!project.views.length) actions.prepend("No site yet");
+  link.querySelector(".copy").append(actions);
   return link;
 }
 function render() {
@@ -108,4 +120,6 @@ function activeLink() {
 }
 window.addEventListener("hashchange", activeLink);
 activeLink();
-render();
+if (new URLSearchParams(location.search).get("group") === "labs")
+  $(".filters button:nth-child(2)").click();
+else render();

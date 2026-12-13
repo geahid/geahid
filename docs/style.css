@@ -731,3 +731,32 @@ footer {
     scroll-behavior: smooth;
   }
 }
+.project-links {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  font-weight: 600;
+  font-size: 13px;
+  color: var(--muted);
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+.project-links a {
+  color: #ad3909;
+  padding: 6px 0;
+}
+.project-links a:last-child {
+  margin-left: auto;
+  color: var(--ink);
+}
+.project-links a:after {
+  content: " ↗";
+}
+.project-links a:hover {
+  text-decoration: underline;
+}
+.list .copy {
+  min-width: 0;
+}
