@@ -26,7 +26,7 @@ function actions(p) {
   const links = node("div", null, { className: "project-links" });
   for (const [label, href] of [...p.views, ["GitHub source", p.url]]) {
     const internal = href.startsWith("index.html#");
-    const link = node("a", label, {
+    const link = node("a", label === "TechXP" ? "Open original" : label, {
       href: internal ? href.slice("index.html".length) : href,
       target: internal ? "_self" : "_blank",
       rel: "noopener noreferrer",
@@ -114,6 +114,11 @@ function showWeek(n) {
 }
 function goToHash() {
   const hash = location.hash;
+  if (/^#case-[1-5]$/.test(hash)) {
+    const item = $(hash);
+    item.open = true;
+    item.scrollIntoView();
+  }
   if (/^#wk-\d+$/.test(hash)) showWeek(Number(hash.slice(4)));
   if (hash === "#about") location.replace("#portfolio");
   if (hash === "#home") location.replace("#overview");

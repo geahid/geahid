@@ -16,8 +16,13 @@ const groupNames = {
 };
 const site = "https://2450114.techxp.me/";
 function links(p) {
+  const week = p.repo.match(/^WST-WEEK(\d+)-LAB$/);
+  const study = p.repo.match(/^CASE-STUDY-(\d+)$/);
+  const views = [...p.views];
+  if (week) views.unshift(["Activity", `#wk-${week[1]}`]);
+  if (study) views.unshift(["Case study", `#case-${study[1]}`]);
   return (
-    p.views
+    views
       .map(([label, href]) => `[${label}](${new URL(href, site)})`)
       .join(" · ") || "No site yet"
   );
@@ -53,7 +58,7 @@ ${featured.map((p) => p.stack).join(" | ")}
 
 ## Project archive
 
-Browser demos use temporary sample data, not the PHP databases. TechXP links point to the original hosted case studies.
+Browser demos use temporary sample data, not the PHP databases. The archive links to original TechXP pages when installed.
 
 Browse **${projects.length} public repositories** by collection. The [standalone Week 18 repository](https://github.com/geahid/WST-WEEK18-LAB) is empty, so Campus Ledger links to the [working files in this repository](week18/).
 

@@ -10,33 +10,24 @@ for (const repo of [
   "LoveCount",
   "Quantitative",
   "REVIEWER",
-  "WST-WEEK2-LAB",
-  "WST-WEEK3-LAB",
-  "WST-WEEK6-LAB",
 ])
   published[repo] = `https://geahid.github.io/${repo}/`;
-const systems = [
-  "equipment",
-  "activity-registration",
-  "employee",
-  "vehicle-rental",
-  "service",
-];
+// The TechXP build checks known entry files on disk. Static builds keep the
+// self-contained activities and demos, never a guessed remote PHP address.
 function views(repo) {
+  const links = localViews(repo);
+  const original = globalThis.techxpEntries?.[repo];
+  if (original) links.unshift(["TechXP", original]);
+  return links;
+}
+function localViews(repo) {
   const week = Number(repo.match(/^WST-WEEK(\d+)-LAB$/)?.[1]);
   const study = Number(repo.match(/^CASE-STUDY-(\d)$/)?.[1]);
   if (repo === "academic-compilation")
     return [["Current archive", "index.html#overview"]];
   if (published[repo]) return [["Live view", published[repo]]];
-  if (study)
-    return [
-      ["Try demo", `demo.html?case=${study}`],
-      [
-        "TechXP",
-        `https://2450114.techxp.me/${systems[study - 1]}-system/index.php`,
-      ],
-    ];
-  if ([4, 13, 14].includes(week))
+  if (study) return [["Try demo", `demo.html?case=${study}`]];
+  if ([2, 3, 4, 6, 13, 14].includes(week))
     return [["Live view", `labs/${week}/index.html`]];
   if (week)
     return [[week === 17 ? "Checklist" : "Try demo", `demo.html?week=${week}`]];
