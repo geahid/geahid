@@ -1,0 +1,29 @@
+* {box-sizing:border-box}
+body {margin:0;background:#faf8ef;color:#163e37;font:17px/1.55 system-ui,sans-serif}
+header, .home {width:min(90%,1140px);margin:auto;display:flex;align-items:center}
+header {gap:12px;padding:26px 0;border-bottom:1px solid #d3dace;font:bold 25px Georgia,serif}
+header img {width:42px;height:42px}
+.home {justify-content:space-between;gap:5%;padding:7vh 0}
+section {max-width:480px}
+strong {text-transform:uppercase;letter-spacing:.16em;font-size:13px}
+h1 {font:normal clamp(38px,5vw,56px)/1.05 Georgia,serif;letter-spacing:-.04em;margin:20px 0}
+.home h1 {font-size:clamp(48px,6.5vw,88px)}
+p {color:#425d56;max-width:40ch}
+nav {display:flex;align-items:center;gap:24px;flex-wrap:wrap;margin:32px 0}
+a {color:#165348;font-weight:600;text-underline-offset:4px}
+button,.button {background:#154c40;color:white;border:none;text-decoration:none;padding:14px 24px;border-radius:10px;font:600 17px system-ui;cursor:pointer}
+button:hover,.button:hover {background:#236955}
+.hero {width:49%;max-width:550px;height:auto;aspect-ratio:1;border-radius:50% 50% 18px 18px}
+details {border-top:1px solid #d3dace;padding:16px 0;font-size:16px}
+summary {cursor:pointer;font-weight:600;margin-bottom:8px}
+.card {width:min(92%,580px);margin:7vh auto;background:white;padding:clamp(20px,5vw,48px);border:1px solid #d3dace;border-radius:18px;overflow-wrap:anywhere}
+.card a {display:inline-block;margin:12px 14px 12px 0}
+label {display:block;font-weight:600}
+input {width:100%;border:1px solid #778d86;border-radius:8px;padding:12px;font:inherit;margin:6px 0 18px}
+form {margin:24px 0}
+@media(max-width:780px){
+  .home {flex-direction:column;padding:32px 0;gap:20px}
+  .hero {width:100%}
+  header {padding:16px 0}
+  nav {gap:16px}
+}

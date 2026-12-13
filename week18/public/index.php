@@ -1,0 +1,25 @@
+<?php require __DIR__ . '/../bootstrap.php'; ?>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Campus Ledger | Student records</title>
+  <link rel="stylesheet" href="<?= e(url('style.css')) ?>">
+  <script src="<?= e(url('guide.js')) ?>"></script>
+</head>
+<body>
+<header><img src="<?= e(url('mark.svg')) ?>" alt=""> Campus Ledger</header>
+<main class="home">
+  <section>
+    <strong>Student portal</strong>
+    <h1>Your records,<br>in one place.</h1>
+    <p>Sign in to view your assigned student records, check year levels and update your account email.</p>
+    <nav><a class="button" href="<?= e(url('login.php')) ?>">Sign in &nbsp; →</a>
+    <a href="<?= e(url('register.php')) ?>">Create account</a></nav>
+    <details><summary>First time here?</summary>Register with a fictional name and a test email. Your list stays empty until a record is assigned to your account.</details>
+  </section>
+  <img class="hero" src="<?= e(url('campus.png')) ?>" alt="Clock tower and tree-lined steps at the campus entrance">
+</main>
+</body>
+</html>
