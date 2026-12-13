@@ -127,3 +127,25 @@ summary {
 #stage .project-links h3 {
   flex-basis: 100%;
 }
+body {
+  padding: 0;
+  background: var(--paper);
+  color: #102d27;
+  --line: #c4d0c8;
+  --muted: #4c615b;
+  --ink: #102d27;
+  --gold: #8f4509;
+  --accent: #92510a;
+}
+header .bar {
+  padding-right: 0;
+}
+header .bar > a:last-child {
+  font-size: 14px;
+}
+form + h2 {
+  font-size: 26px;
+}
+article {
+  display: block;
+}
