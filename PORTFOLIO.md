@@ -2,7 +2,17 @@
 
 The six-section site lives in `docs/`. The landing page, activity index, quizzes, project catalog, portfolio and case studies work without GitHub Pages, an iframe, a remote database or external scripts. The site links out to the original repositories and hosted examples. It does not import private files or quiz history from the former Supabase project.
 
-## Publish to TechXP from GitHub
+## One-file installation (recommended for the TechXP editor)
+
+The **root `index.html`** is the complete HTML version. Download this file alone, not `docs/index.html`. It embeds the images, fonts, scripts, weekly views and practice demos. No redirect, iframe, PHP configuration or database is needed for these views. External links open separate sites; this file does not restore separate databases or original server applications.
+
+1. Back up the current homepage outside the public directory. For a safe preview upload the standalone HTML as `preview.html` and open `/preview.html`.
+2. Replace only the root homepage file in TechXP. If the active file is `index.php`, use the HTML as its entire contents (no PHP tags), or rename the uploaded file to `index.php` after backing up the old one. Do not change any case study or week folder.
+3. Refresh the homepage. Test `#portfolio`, `#activities`, `#case-studies` and `?case=1`. If the old page is still served, check whether a different index file has priority.
+
+For maintainers: edit sources in `docs/` and run `python scripts/standalone.py` to regenerate the single file. With Pillow installed, the script compresses the illustration for smaller uploads.
+
+## Alternative: multi-file TechXP deployment with original-file detection
 
 1. Download the approved revision of `geahid/geahid` using **Code → Download ZIP**. Extract it on your computer. Never upload the entire repository to the web root.
 2. Run `python scripts/package.py` from the repository root. Use the resulting `academic-site.zip` for TechXP. The build includes `course-links.php` before the catalog on all three pages. Uploading only `docs/` gives the static version without local PHP app detection.
