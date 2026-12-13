@@ -55,6 +55,9 @@
   .summary-card .s { font-size:14px; color:var(--muted); }
   .summary-card code { font-family:Consolas,"Courier New",monospace; background:#f3f4f6; padding:1px 5px; border-radius:4px; }
   .closing { margin-top:22px; font-size:24px; font-weight:700; color:#1e293b; }
+  .screenshot-wrap { border:1px solid #d7dde5; border-radius:10px; overflow:hidden; background:#fff; box-shadow:0 4px 14px rgba(15,23,42,0.08); }
+  .screenshot { width:100%; height:auto; display:block; }
+  .shot-cap { padding:8px 10px; font-size:12px; color:#5f6b7a; background:#f8fafc; border-top:1px solid #e7ebf0; text-align:center; }
   /* Subtitle / caption bar */
   .notes-panel {
     margin-top:14px; padding:14px 24px 16px 24px;
@@ -292,11 +295,7 @@ $record = $stmt-&gt;fetch();
 if (!$record) {
     exit(&#x27;Record not found. &lt;a href=&quot;index.php&quot;&gt;Back&lt;/a&gt;&#x27;);
 }</code></pre></div>
-          <div><h3>Display safely</h3><pre class="code"><code>&lt;p&gt;&lt;strong&gt;Employee Number:&lt;/strong&gt; &lt;?= e($record[&#x27;employee_number&#x27;]) ?&gt;&lt;/p&gt;
-&lt;p&gt;&lt;strong&gt;Full Name:&lt;/strong&gt; &lt;?= e($record[&#x27;full_name&#x27;]) ?&gt;&lt;/p&gt;
-&lt;p&gt;&lt;strong&gt;Email:&lt;/strong&gt; &lt;?= e($record[&#x27;email&#x27;]) ?&gt;&lt;/p&gt;
-&lt;p&gt;&lt;strong&gt;Department:&lt;/strong&gt; &lt;?= e($record[&#x27;department&#x27;]) ?&gt;&lt;/p&gt;
-&lt;!-- ... --&gt;</code></pre></div>
+          <div><h3>View page output (screenshot)</h3><div class="screenshot-wrap"><img src="screenshots/cs3-view.svg" alt="view.php screenshot - Employee Information System" class="screenshot"><div class="shot-cap">view.php output (sample record)</div></div></div>
         </div>
         <div class="callout"><strong>Safety:</strong> invalid/missing ID → “Record not found”. Output escaped with <code>e()</code>.</div>
         

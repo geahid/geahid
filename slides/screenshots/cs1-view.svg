@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="404" viewBox="0 0 1200 404">
+  <defs>
+    <linearGradient id="bar" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0%" stop-color="#f3f4f6"/>
+      <stop offset="100%" stop-color="#e5e7eb"/>
+    </linearGradient>
+  </defs>
+  <!-- outer -->
+  <rect x="0" y="0" width="1200" height="404" rx="10" fill="#ffffff"/>
+  <!-- browser chrome -->
+  <rect x="0" y="0" width="1200" height="54" rx="10" fill="url(#bar)"/>
+  <rect x="0" y="40" width="1200" height="14" fill="url(#bar)"/>
+  <circle cx="24" cy="27" r="7" fill="#ff5f57"/>
+  <circle cx="46" cy="27" r="7" fill="#febc2e"/>
+  <circle cx="68" cy="27" r="7" fill="#28c840"/>
+  <!-- address bar -->
+  <rect x="100" y="12" width="1050" height="30" rx="6" fill="#ffffff" stroke="#d1d5db"/>
+  <text x="118" y="33" font-family="Arial,Helvetica,sans-serif" font-size="14" fill="#4b5563">2450114.techxp.me/equipment-system/view.php?id=1</text>
+  <!-- page body -->
+  <rect x="0" y="54" width="1200" height="350" fill="#ffffff"/>
+  <line x1="0" y1="54" x2="1200" y2="54" stroke="#d1d5db"/>
+  <!-- content -->
+  <text x="48" y="94" font-family="Arial,Helvetica,sans-serif" font-size="34" font-weight="700" fill="#111111">Record Details</text>
+  
+  <text x="48" y="144" font-family="Arial,Helvetica,sans-serif" font-size="18" fill="#111111"><tspan font-weight="700">ID:</tspan> 1</text>
+  <text x="48" y="182" font-family="Arial,Helvetica,sans-serif" font-size="18" fill="#111111"><tspan font-weight="700">Equipment Name:</tspan> Digital Multimeter</text>
+  <text x="48" y="220" font-family="Arial,Helvetica,sans-serif" font-size="18" fill="#111111"><tspan font-weight="700">Brand:</tspan> TestLab</text>
+  <text x="48" y="258" font-family="Arial,Helvetica,sans-serif" font-size="18" fill="#111111"><tspan font-weight="700">Storage Location:</tspan> Laboratory 2</text>
+  <text x="48" y="296" font-family="Arial,Helvetica,sans-serif" font-size="18" fill="#111111"><tspan font-weight="700">Quantity:</tspan> 3</text>
+  <text x="48" y="344" font-family="Arial,Helvetica,sans-serif" font-size="18" fill="#1a73e8" text-decoration="underline">Back</text>
+</svg>
