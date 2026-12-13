@@ -29,13 +29,16 @@ function findEntry(array $folders, array $files): ?string
 
 $entries = [];
 $index = ['index.php', 'index.html', 'index.htm'];
-$systems = ['equipment', 'activity-registration', 'employee', 'vehicle-rental', 'service'];
-foreach ($systems as $i => $system) {
-    $repo = 'CASE-STUDY-' . ($i + 1);
-    $folder = $system . '-system';
-    $entries[$repo] = findEntry([
-        $folder, "$folder/$folder", "$folder/$repo-main", "$folder/$repo", "$repo-main", $repo
-    ], $index);
+// The standalone homepage retains its original five fixed case-study URLs.
+if (!$inline) {
+    $systems = ['equipment', 'activity-registration', 'employee', 'vehicle-rental', 'service'];
+    foreach ($systems as $i => $system) {
+        $repo = 'CASE-STUDY-' . ($i + 1);
+        $folder = $system . '-system';
+        $entries[$repo] = findEntry([
+            $folder, "$folder/$folder", "$folder/$repo-main", "$folder/$repo", "$repo-main", $repo
+        ], $index);
+    }
 }
 
 // Some source trees don't have an index. Only select student-facing pages.
@@ -3729,7 +3732,7 @@ const routes = new URLSearchParams(location.search);
 const systems = ['equipment','activity-registration','employee','vehicle-rental','service'];
 for (const project of projects) {
     const study = project.repo.match(/^CASE-STUDY-(\d)$/);
-    if (study && !globalThis.techxpEntries) project.views.push(['TechXP app', `https://2450114.techxp.me/${systems[study[1]-1]}-system/index.php`]);
+    if (study) project.views.push(['TechXP app', `https://2450114.techxp.me/${systems[study[1]-1]}-system/index.php`]);
     for (const view of project.views) {
         if (view[1] === 'course.html') view[1] = 'index.html#activities';
         view[1] = view[1].replace(/^labs\/(\d+)\/index.html$/, '?lab=$1').replace(/^demo\.html\?/, '?');

@@ -27,13 +27,16 @@ function findEntry(array $folders, array $files): ?string
 
 $entries = [];
 $index = ['index.php', 'index.html', 'index.htm'];
-$systems = ['equipment', 'activity-registration', 'employee', 'vehicle-rental', 'service'];
-foreach ($systems as $i => $system) {
-    $repo = 'CASE-STUDY-' . ($i + 1);
-    $folder = $system . '-system';
-    $entries[$repo] = findEntry([
-        $folder, "$folder/$folder", "$folder/$repo-main", "$folder/$repo", "$repo-main", $repo
-    ], $index);
+// The standalone homepage retains its original five fixed case-study URLs.
+if (!$inline) {
+    $systems = ['equipment', 'activity-registration', 'employee', 'vehicle-rental', 'service'];
+    foreach ($systems as $i => $system) {
+        $repo = 'CASE-STUDY-' . ($i + 1);
+        $folder = $system . '-system';
+        $entries[$repo] = findEntry([
+            $folder, "$folder/$folder", "$folder/$repo-main", "$folder/$repo", "$repo-main", $repo
+        ], $index);
+    }
 }
 
 // Some source trees don't have an index. Only select student-facing pages.

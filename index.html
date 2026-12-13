@@ -3656,7 +3656,7 @@ const routes = new URLSearchParams(location.search);
 const systems = ['equipment','activity-registration','employee','vehicle-rental','service'];
 for (const project of projects) {
     const study = project.repo.match(/^CASE-STUDY-(\d)$/);
-    if (study && !globalThis.techxpEntries) project.views.push(['TechXP app', `https://2450114.techxp.me/${systems[study[1]-1]}-system/index.php`]);
+    if (study) project.views.push(['TechXP app', `https://2450114.techxp.me/${systems[study[1]-1]}-system/index.php`]);
     for (const view of project.views) {
         if (view[1] === 'course.html') view[1] = 'index.html#activities';
         view[1] = view[1].replace(/^labs\/(\d+)\/index.html$/, '?lab=$1').replace(/^demo\.html\?/, '?');
