@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Campus Ledger | Student records</title>
   <link rel="stylesheet" href="<?= e(url('style.css')) ?>">
-  <script src="<?= e(url('guide.js')) ?>"></script>
+  <script defer src="<?= e(url('guide.js')) ?>"></script>
 </head>
 <body>
 <header><img width="42" height="42" loading="lazy" src="<?= e(url('mark.svg')) ?>" alt=""> Campus Ledger</header>
