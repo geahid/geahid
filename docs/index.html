@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Geahid Sungka Agao — Developer Portfolio</title>
+    <meta
+      name="description"
+      content="Browse Geahid Sungka Agao’s web apps, case studies, study tools and Web Systems Technologies coursework at Cotabato State University."
+    />
+    <link rel="icon" href="assets/mark.svg" />
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="projects.js"></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body id="home">
+    <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <symbol id="arrow" viewBox="0 0 24 24">
+        <path d="M5 19 19 5M6 5h13v13" />
+      </symbol>
+      <symbol id="down" viewBox="0 0 24 24">
+        <path d="M12 3v18m-7-7 7 7 7-7" />
+      </symbol>
+      <symbol id="person" viewBox="0 0 24 24">
+        <circle cx="12" cy="7" r="4" />
+        <path d="M4.5 21v-2a6 6 0 0 1 6-6h3a6 6 0 0 1 6 6v2" />
+      </symbol>
+      <symbol id="github" viewBox="0 0 24 24">
+        <path
+          fill="currentColor"
+          stroke="none"
+          d="M12 .7a11.5 11.5 0 0 0-3.63 22.41c.58.1.79-.25.79-.55v-2.12c-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.29 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .96-.31 3.16 1.18a11 11 0 0 1 5.75 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.59.24 2.76.12 3.05.73.8 1.18 1.83 1.18 3.09 0 4.42-2.7 5.39-5.27 5.68.42.36.79 1.06.79 2.14v3.13c0 .31.21.66.8.55A11.5 11.5 0 0 0 12 .7"
+        />
+      </symbol>
+    </svg>
+    <header>
+      <div class="wrap bar">
+        <a class="brand" href="#home"
+          ><img
+            src="assets/mark.svg"
+            width="33"
+            height="28"
+            alt=""
+          />geahid<span>.</span></a
+        >
+        <nav aria-label="Main">
+          <a href="#home" aria-current="location">Home</a
+          ><a href="#projects">Projects</a><a href="#about">About</a>
+        </nav>
+        <a class="github" href="https://github.com/geahid"
+          ><svg><use href="#github" /></svg>GitHub<svg>
+            <use href="#arrow" /></svg
+        ></a>
+      </div>
+    </header>
+    <main>
+      <section class="hero" aria-label="Introduction">
+        <img
+          class="scene"
+          src="assets/studio.webp"
+          fetchpriority="high"
+          width="1740"
+          height="870"
+          alt="Pixel art of a developer at a desk overlooking mountains at sunset"
+        />
+        <div class="wrap">
+          <div class="intro">
+            <div class="eyebrow">
+              <span aria-hidden="true">&gt;_</span> HELLO, WORLD!
+            </div>
+            <h1>I'm Geahid<span>.</span></h1>
+            <h2>IT Student &amp; Web Developer</h2>
+            <p>
+              I build web applications and document my learning journey as a BS
+              Information Technology student at Cotabato State University.
+            </p>
+            <div class="actions">
+              <a class="primary" href="#projects"
+                >View projects <svg><use href="#down" /></svg></a
+              ><a href="#about"
+                ><svg><use href="#person" /></svg>About me</a
+              >
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="wrap archive" id="projects">
+        <div class="row">
+          <h2>Projects <span id="total"></span></h2>
+          <label class="search"
+            ><svg viewBox="0 0 24 24">
+              <circle cx="10" cy="10" r="7" />
+              <path d="m15 15 6 6" /></svg
+            ><input
+              type="search"
+              placeholder="Search projects..."
+              aria-label="Search projects"
+              aria-keyshortcuts="/"
+            /><kbd>/</kbd></label
+          >
+        </div>
+        <div class="row toolbar">
+          <div class="filters" role="group" aria-label="Filter projects"></div>
+          <div class="views" role="group" aria-label="Project layout">
+            <button aria-label="Grid view" aria-pressed="true" data-view="grid">
+              <svg viewBox="0 0 24 24">
+                <path d="M3 3h7v7H3zm11 0h7v7h-7zM3 14h7v7H3zm11 0h7v7h-7z" />
+              </svg>
+            </button>
+            <button
+              aria-label="List view"
+              aria-pressed="false"
+              data-view="list"
+            >
+              <svg viewBox="0 0 24 24">
+                <path d="M8 5h13M8 12h13M8 19h13M3 5h.5M3 12h.5M3 19h.5" />
+              </svg>
+            </button>
+          </div>
+        </div>
+        <div id="results" role="status"></div>
+        <div id="cards">
+          <noscript
+            ><a href="https://github.com/geahid?tab=repositories"
+              >Browse all my repositories on GitHub</a
+            ></noscript
+          >
+        </div>
+        <button id="more" hidden>
+          Show more projects <svg><use href="#down" /></svg>
+        </button>
+      </section>
+      <section class="wrap bio" id="about">
+        <img
+          src="assets/geahid.jpg"
+          alt="Geahid Sungka Agao"
+          width="160"
+          height="160"
+          loading="lazy"
+        />
+        <div>
+          <div class="eyebrow">ABOUT ME</div>
+          <h2>Geahid Sungka Agao</h2>
+          <p>
+            I study Information Technology at Cotabato State University in the
+            Philippines. My web projects started with a simple HTML homepage.
+            Now I work with PHP, MySQL, JavaScript and TypeScript to build tools
+            for students and small teams.
+          </p>
+          <p>
+            Away from the keyboard, I’m into photography, film editing and
+            post-production.
+          </p>
+          <a href="https://github.com/geahid"
+            ><svg><use href="#github" /></svg> Follow me on GitHub
+            <svg><use href="#arrow" /></svg
+          ></a>
+        </div>
+      </section>
+    </main>
+    <footer class="wrap">
+      © 2026 Geahid Sungka Agao <a href="#home">Back to top ↑</a>
+    </footer>
+  </body>
+</html>

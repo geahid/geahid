@@ -1,0 +1,129 @@
+main.wrap {
+  max-width: 920px;
+  padding: 48px 0;
+}
+h1 {
+  font-size: clamp(34px, 5vw, 58px);
+  letter-spacing: -0.045em;
+  white-space: normal;
+}
+h2 {
+  margin: 8px 0 20px;
+  font-size: 26px;
+}
+#stage {
+  padding: clamp(16px, 4vw, 32px);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: white;
+  margin: 28px 0;
+}
+form,
+.records {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(255px, 100%), 1fr));
+  gap: 18px;
+}
+label {
+  font-weight: 600;
+  font-size: 14px;
+  display: block;
+}
+input:not([type="checkbox"]),
+select,
+textarea {
+  width: 100%;
+  font:
+    400 16px Inter,
+    sans-serif;
+  background: var(--paper);
+  border: 1px solid #cbc4bb;
+  border-radius: 7px;
+  padding: 11px;
+  margin-top: 7px;
+  color: var(--ink);
+}
+input:focus-visible {
+  outline: 2px solid var(--accent);
+}
+.controls,
+output,
+pre {
+  grid-column: 1/-1;
+}
+.controls {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+button {
+  border-radius: 7px;
+  background: #f6ede5;
+  color: #983405;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 11px 16px;
+}
+button:hover {
+  background: #ffddbe;
+}
+button[type="submit"] {
+  background: var(--ink);
+  color: white;
+}
+form,
+#stage > p {
+  margin-bottom: 24px;
+}
+article,
+pre,
+output {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  padding: 16px;
+  border-radius: 10px;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  display: block;
+}
+output,
+pre {
+  margin-top: 16px;
+  line-height: 1.6;
+}
+dl {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 9px;
+  font-size: 14px;
+}
+dt {
+  color: var(--muted);
+}
+dd {
+  margin: 0;
+  font-weight: 600;
+}
+.check {
+  padding: 14px 0;
+  line-height: 1.6;
+  border-bottom: 1px solid var(--line);
+}
+input[type="checkbox"] {
+  accent-color: var(--accent);
+  margin-right: 10px;
+}
+details {
+  padding: 15px 0;
+  border-bottom: 1px solid var(--line);
+}
+summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+#stage .project-links + h2 {
+  margin-top: 40px;
+}
+#stage .project-links h3 {
+  flex-basis: 100%;
+}

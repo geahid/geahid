@@ -1,101 +1,100 @@
-# Hi, I'm Geahid! 👋
+<!-- Generated with node scripts/profile.cjs. Edit docs/projects.js to update the project index. -->
+![Geahid Sungka Agao · IT student and web developer](profile.png)
 
-### BS Information Technology Student | Aspiring Web Developer
+I'm **Geahid Sungka Agao**, a BS Information Technology student at **Cotabato State University** in the Philippines. I build web applications and document the steps from a first HTML page to a PHP application with authentication, database queries and deployment tests.
 
-Welcome to my GitHub profile! I'm an Information Technology student passionate about web development, programming, and building practical software solutions. This profile serves as a collection of my academic activities, hands-on projects, and continuous learning journey in the field of technology.
+Outside of programming, I work on photography, film editing and post-production.
 
----
+**[Open my interactive portfolio](https://geahid.github.io/geahid/)** · [All activities and case studies](https://geahid.github.io/geahid/course.html)
 
-## 👨‍💻 About Me
+## Featured projects
 
-- 🎓 Bachelor of Science in Information Technology Student
-- 💻 Interested in Web Development and Software Development
-- 🌱 Continuously learning and improving my programming skills
-- 🛠️ Building projects through practical exercises and case studies
-- 📚 Documenting my academic progress and development journey
+[![Academic Compilation](docs/assets/academic.webp)](https://github.com/geahid/academic-compilation) | [![Campus Ledger](docs/assets/ledger.webp)](https://github.com/geahid/geahid/tree/main/week18) | [![Vehicle Rental System](docs/assets/rental.webp)](https://github.com/geahid/CASE-STUDY-4)
+:--- | :--- | :---
+**[Academic Compilation](https://github.com/geahid/academic-compilation)** | **[Campus Ledger](https://github.com/geahid/geahid/tree/main/week18)** | **[Vehicle Rental System](https://github.com/geahid/CASE-STUDY-4)**
+Next.js · TypeScript · Supabase | PHP · MySQL · JavaScript | PHP · MySQL
 
----
+[Academic Compilation on Vercel](https://academic-compilation.vercel.app) · [Week 18 deployment checklist](DEPLOY.md) · [Mobile performance results](week18/performance.md)
 
-## 🧰 Technologies & Tools
+## Project archive
 
-**Languages & Web Technologies**
+Browser demos use temporary sample data, not the PHP databases. TechXP links point to the original hosted case studies.
 
-![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)
-![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white)
-![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
-![PHP](https://img.shields.io/badge/PHP-777BB4?style=for-the-badge&logo=php&logoColor=white)
+Browse **33 public repositories** by collection. The [standalone Week 18 repository](https://github.com/geahid/WST-WEEK18-LAB) is empty, so Campus Ledger links to the [working files in this repository](week18/).
 
-**Database & Development Tools**
+<details>
+<summary><strong>Web applications</strong> (2)</summary>
 
-![MySQL](https://img.shields.io/badge/MySQL-4479A1?style=for-the-badge&logo=mysql&logoColor=white)
-![Git](https://img.shields.io/badge/Git-F05032?style=for-the-badge&logo=git&logoColor=white)
-![GitHub](https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white)
-![VS Code](https://img.shields.io/badge/VS_Code-007ACC?style=for-the-badge&logo=visualstudiocode&logoColor=white)
+| Project | What’s inside | Tools | View |
+|:---|:---|:---|:---|
+| [Academic Compilation](https://github.com/geahid/academic-compilation) | A searchable home for coursework, with file storage and an admin workspace. | Next.js · TypeScript · Supabase | [Live view](https://academic-compilation.vercel.app/) |
+| [LoveCount](https://github.com/geahid/LoveCount) | A personal web page that counts time together. | HTML · JavaScript | [Live view](https://geahid.github.io/LoveCount/) |
 
----
+</details>
 
-# 📂 My Projects & Academic Works
+<details>
+<summary><strong>Database case studies</strong> (5)</summary>
 
-## 01. Web Systems Technologies — Laboratory Activities
+| Project | What’s inside | Tools | View |
+|:---|:---|:---|:---|
+| [Vehicle Rental System](https://github.com/geahid/CASE-STUDY-4) | Organize vehicle details and manage rental records with a database-backed web app. | PHP · MySQL | [Try demo](https://geahid.github.io/geahid/demo.html?case=4) · [TechXP](https://2450114.techxp.me/vehicle-rental-system/index.php) |
+| [Service Information System](https://github.com/geahid/CASE-STUDY-5) | Manage service fees, available slots and service records with input validation. | PHP · MySQL | [Try demo](https://geahid.github.io/geahid/demo.html?case=5) · [TechXP](https://2450114.techxp.me/service-system/index.php) |
+| [Employee Information System](https://github.com/geahid/CASE-STUDY-3) | Maintain and update employee records in a database-backed directory. | PHP · MySQL | [Try demo](https://geahid.github.io/geahid/demo.html?case=3) · [TechXP](https://2450114.techxp.me/employee-system/index.php) |
+| [Activity Registration](https://github.com/geahid/CASE-STUDY-2) | Organize activities, participants and their registrations. | PHP · MySQL | [Try demo](https://geahid.github.io/geahid/demo.html?case=2) · [TechXP](https://2450114.techxp.me/activity-registration-system/index.php) |
+| [Equipment Information System](https://github.com/geahid/CASE-STUDY-1) | Create, browse, update and remove equipment inventory records. | PHP · MySQL | [Try demo](https://geahid.github.io/geahid/demo.html?case=1) · [TechXP](https://2450114.techxp.me/equipment-system/index.php) |
 
-A collection of weekly laboratory exercises and practical activities completed as part of my Web Systems Technologies coursework. These repositories document my progress in learning web development, programming, database concepts, application development, security, and deployment.
+</details>
 
-| Week | Repository | Description |
-|:---:|---|---|
-| 02 | [WST Week 2](https://github.com/geahid/WST-WEEK2-LAB) | Introduction to web development, HTML structure, and essential webpage elements. |
-| 03 | [WST Week 3](https://github.com/geahid/WST-WEEK3-LAB) | HTML elements, webpage organization, forms, and structured web content. |
-| 04 | [WST Week 4](https://github.com/geahid/WST-WEEK4-LAB) | Practical HTML, CSS, and JavaScript implementation for functional webpages. |
-| 05 | [WST Week 5](https://github.com/geahid/WST-WEEK5-LAB) | JavaScript fundamentals, DOM manipulation, and event handling. |
-| 06 | [WST Week 6](https://github.com/geahid/WST-WEEK6-LAB) | Interactive web interfaces and JavaScript programming exercises. |
-| 07 | [WST Week 7](https://github.com/geahid/WST-WEEK7-LAB) | Client-side programming and practical web development exercises. |
-| 08 | [WST Week 8](https://github.com/geahid/WST-WEEK8-LAB) | Web application concepts, programming exercises, and functional components. |
-| 09 | [WST Week 9](https://github.com/geahid/WST-WEEK9-LAB) | Server-side development and frontend-backend integration concepts. |
-| 10 | [WST Week 10](https://github.com/geahid/WST-WEEK10-LAB) | Server-side programming, data processing, and web application functionality. |
-| 11 | [WST Week 11](https://github.com/geahid/WST-WEEK11-LAB) | PHP fundamentals, server information, and request handling. |
-| 12 | [WST Week 12](https://github.com/geahid/WST-WEEK12-LAB) | PHP, API concepts, and data exchange between web applications. |
-| 13 | [WST Week 13](https://github.com/geahid/WST-WEEK13-LAB) | Multimedia integration, responsive design, and frontend technologies. |
-| 14 | [WST Week 14](https://github.com/geahid/WST-WEEK14-LAB) | Modern web technologies, multimedia, accessibility, and performance. |
-| 16 | [WST Week 16](https://github.com/geahid/WST-WEEK16-LAB) | Web security, input validation, secure coding, and data protection. |
-| 17 | [WST Week 17](https://github.com/geahid/WST-WEEK17-LAB) | Git version control, debugging, server configuration, and deployment. |
-| 18 | [WST Week 18](week18/) | Student portal [deployment](DEPLOY.md), [mobile performance measurements and SEO](week18/performance.md). |
+<details>
+<summary><strong>Web Systems Technologies · Weeks 2–18 and lab collections</strong> (20)</summary>
 
----
+| Project | What’s inside | Tools | View |
+|:---|:---|:---|:---|
+| [Campus Ledger](https://github.com/geahid/geahid/tree/main/week18) | Week 18 • A student records portal with private accounts, deployment notes and mobile performance tests. | PHP · MySQL · JavaScript | [Try demo](https://geahid.github.io/geahid/demo.html?week=18) |
+| [Week 17 · Workflow & Deployment](https://github.com/geahid/WST-WEEK17-LAB) | Git documentation, debugging, testing and a TechXP deployment checklist. | Git · Markdown | [Checklist](https://geahid.github.io/geahid/demo.html?week=17) |
+| [Week 16 · Account Security](https://github.com/geahid/WST-WEEK16-LAB) | Practice account lockouts, secure sessions and owner-only access to records. | PHP · MySQL | [Try demo](https://geahid.github.io/geahid/demo.html?week=16) |
+| [Week 15 · Web Security](https://github.com/geahid/WST-WEEK15-LAB) | Course exercises on input validation, authentication, XSS and CSRF prevention. | PHP · MySQL | [Try demo](https://geahid.github.io/geahid/demo.html?week=15) |
+| [Week 14 · Canvas & SVG](https://github.com/geahid/WST-WEEK14-LAB) | Explore vector icons, drawing shapes and animating them on a canvas. | JavaScript · SVG · PHP | [Live view](https://geahid.github.io/geahid/labs/14/index.html) |
+| [Week 13 · Media Gallery](https://github.com/geahid/WST-WEEK13-LAB) | Build an image gallery and explore responsive layouts with Bootstrap. | HTML · JavaScript · Bootstrap | [Live view](https://geahid.github.io/geahid/labs/13/index.html) |
+| [Week 12 · Student API](https://github.com/geahid/WST-WEEK12-LAB) | Connect browser forms to endpoints for students, messages and applications. | PHP · JavaScript | [Try demo](https://geahid.github.io/geahid/demo.html?week=12) |
+| [Week 11 · Server & API Basics](https://github.com/geahid/WST-WEEK11-LAB) | Set up a PHP server, check requests and work with student data. | PHP · MySQL | [Try demo](https://geahid.github.io/geahid/demo.html?week=11) |
+| [Week 10 · Student Enrollment](https://github.com/geahid/WST-WEEK10-LAB) | Manage students and enrollment through authenticated database forms. | PHP · MySQL | [Try demo](https://geahid.github.io/geahid/demo.html?week=10) |
+| [Week 9 · Database Design](https://github.com/geahid/WST-WEEK9-LAB) | Sketch database schemas and document lesson exercises. | SQL · PHP | [Try demo](https://geahid.github.io/geahid/demo.html?week=9) |
+| [Week 8 · Lab Exercises](https://github.com/geahid/WST-WEEK8-LAB) | Downloadable lesson archives for Week 8 of Web Systems Technologies. | ZIP | [Try demo](https://geahid.github.io/geahid/demo.html?week=8) |
+| [Week 7 · Reusable PHP Pages](https://github.com/geahid/WST-WEEK7-LAB) | Build class lists, reusable headers and footers, and practice output escaping. | PHP · SQL | [Try demo](https://geahid.github.io/geahid/demo.html?week=7) |
+| [Week 6 · Interactive Class List](https://github.com/geahid/WST-WEEK6-LAB) | Use JavaScript to manage a class list in the browser. | JavaScript · HTML | [Live view](https://geahid.github.io/WST-WEEK6-LAB/) |
+| [Week 5 · JavaScript Basics](https://github.com/geahid/WST-WEEK5-LAB) | Practice programming fundamentals with browser-based exercises. | JavaScript · HTML | [Try demo](https://geahid.github.io/geahid/demo.html?week=5) |
+| [Week 4 · Student Events](https://github.com/geahid/WST-WEEK4-LAB) | Build a responsive events page for different screen sizes. | HTML · CSS | [Live view](https://geahid.github.io/geahid/labs/4/index.html) |
+| [Week 3 · Announcement Board](https://github.com/geahid/WST-WEEK3-LAB) | Link a student organization board to profile, contact and order pages. | HTML | [Live view](https://geahid.github.io/WST-WEEK3-LAB/) |
+| [Week 2 · Personal Homepage](https://github.com/geahid/WST-WEEK2-LAB) | My first lab homepage and an introduction to HTML structure. | HTML | [Live view](https://geahid.github.io/WST-WEEK2-LAB/) |
+| [Lab Archives](https://github.com/geahid/ALL-LAB) | A collection of downloadable Week 9 lesson files. | ZIP | [Week 9 demo](https://geahid.github.io/geahid/demo.html?week=9) |
+| [WST Compilation](https://github.com/geahid/WST-COMPILED) | Portfolio quality improvements and an index of weekly activities. | HTML · JavaScript | [Lab index](https://geahid.github.io/geahid/index.html?group=labs#projects) |
+| [WST & ADS](https://github.com/geahid/WST-ADS-ITB-26-27) | Course repository for ITB 2026–27. Currently a placeholder. | Markdown | [Course index](https://geahid.github.io/geahid/course.html) |
 
-## 02. Web Systems Technologies — Case Study Projects
+</details>
 
-A collection of practical case study projects demonstrating the application of programming concepts, database management, and web development techniques to build functional information systems.
+<details>
+<summary><strong>Study tools</strong> (2)</summary>
 
-| Project | Repository | Description |
-|---|---|---|
-| Case Study 1 | [View Repository](https://github.com/geahid/CASE-STUDY-1) | Equipment Information System — A system for organizing and managing equipment records through database operations and CRUD functionality. |
-| Case Study 2 | [View Repository](https://github.com/geahid/CASE-STUDY-2) | Activity Registration System — A registration application for managing participant information, activities, and registration records. |
-| Case Study 3 | [View Repository](https://github.com/geahid/CASE-STUDY-3) | Employee Information System — An application for maintaining and managing employee records through structured database operations. |
-| Case Study 4 | [View Repository](https://github.com/geahid/CASE-STUDY-4) | Vehicle Rental System — A database-driven application for organizing vehicle rental information and records. |
-| Case Study 5 | [View Repository](https://github.com/geahid/CASE-STUDY-5) | Service Information System — An application designed to organize and manage service-related information using database operations. |
+| Project | What’s inside | Tools | View |
+|:---|:---|:---|:---|
+| [Research Reviewer](https://github.com/geahid/REVIEWER) | Study, practice and review research concepts in psychology. | HTML · JavaScript | [Live view](https://geahid.github.io/REVIEWER/) |
+| [Quantitative Methods](https://github.com/geahid/Quantitative) | An oral recitation guide for reviewing quantitative methods lectures. | HTML | [Live view](https://geahid.github.io/Quantitative/) |
 
----
+</details>
 
-## 🎯 Learning Goals
+<details>
+<summary><strong>Personal sites and portfolios</strong> (4)</summary>
 
-- Improve my frontend and backend development skills.
-- Build functional and responsive web applications.
-- Strengthen my understanding of PHP and MySQL.
-- Develop better programming logic and problem-solving skills.
-- Learn secure coding and proper application deployment.
-- Create practical projects that address real-world needs.
+| Project | What’s inside | Tools | View |
+|:---|:---|:---|:---|
+| [Developer Portfolio](https://github.com/geahid/geahid.github.io) | My personal web development portfolio on GitHub Pages. | HTML · CSS · JavaScript | [Live view](https://geahid.github.io/) |
+| [Student Portfolio](https://github.com/geahid/geahid-portfolio) | My student introduction, projects and early web design work. | HTML · CSS · JavaScript | [Live view](https://geahid.github.io/geahid-portfolio/) |
+| [Armina Portfolio](https://github.com/geahid/armina-portfolio) | A personal portfolio website built with HTML and CSS. | HTML · CSS | [Live view](https://geahid.github.io/armina-portfolio/) |
+| [GitHub Profile](https://github.com/geahid/geahid) | The source for this project archive, my profile README and Week 18 coursework. | HTML · CSS · JavaScript | [Live view](https://geahid.github.io/geahid/) |
 
----
+</details>
 
-## 📊 GitHub Statistics
+## Interactive portfolio
 
-![GitHub Stats](https://github-readme-stats.vercel.app/api?username=geahid&show_icons=true&hide_border=true&theme=transparent)
-
-![Top Languages](https://github-readme-stats.vercel.app/api/top-langs/?username=geahid&layout=compact&hide_border=true&theme=transparent)
-
----
-
-### Thanks for visiting my profile!
-
-Every repository represents a step in my journey as an IT student and aspiring developer. I'm continuously learning, experimenting, and building projects to improve my technical skills.
-
-**Learn. Build. Improve. Repeat.**
+[Portfolio source](docs/) · [Run locally or publish with GitHub Pages](PORTFOLIO.md) · [All repositories](https://github.com/geahid?tab=repositories)
