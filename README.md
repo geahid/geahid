@@ -57,6 +57,7 @@ A collection of weekly laboratory exercises and practical activities completed a
 | 14 | [WST Week 14](https://github.com/geahid/WST-WEEK14-LAB) | Modern web technologies, multimedia, accessibility, and performance. |
 | 16 | [WST Week 16](https://github.com/geahid/WST-WEEK16-LAB) | Web security, input validation, secure coding, and data protection. |
 | 17 | [WST Week 17](https://github.com/geahid/WST-WEEK17-LAB) | Git version control, debugging, server configuration, and deployment. |
+| 18 | [WST Week 18](DEPLOY.md) | Student portal deployment, [mobile performance measurements and SEO](week18/performance.md). |
 
 ---
 
