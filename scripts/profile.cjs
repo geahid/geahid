@@ -23,7 +23,10 @@ function links(p) {
   if (study) views.unshift(["Case study", `#case-${study[1]}`]);
   return (
     views
-      .map(([label, href]) => `[${label}](${new URL(href, site)})`)
+      .map(
+        ([label, href]) =>
+          `[${label}](${new URL(href === "portfolio.html?portfolio=intro" ? "#portfolio" : href, site)})`,
+      )
       .join(" · ") || "No site yet"
   );
 }

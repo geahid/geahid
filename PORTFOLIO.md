@@ -2,7 +2,13 @@
 
 The six-section site lives in `docs/`. The landing page, activity index, quizzes, project catalog, portfolio and case studies work without GitHub Pages, an iframe, a remote database or external scripts. The site links out to the original repositories and hosted examples. It does not import private files or quiz history from the former Supabase project.
 
-## One-file installation (recommended for the TechXP editor)
+## One PHP file with automatic TechXP links
+
+Run `python scripts/standalone.py --techxp` to build the standalone **root `index.php`**. This generated file includes the compilation and the local entry-point lookup. It is different from the small multi-file `techxp/index.php` wrapper. Test it on TechXP under a temporary name such as `preview.php`, then back up the previous homepage and replace only the active `index.php`.
+
+A **TechXP app** link appears next to the demo for each installed activity or case study with a recognized entry file. To prefer a nonstandard entry file in `week10/lesson1/students.php`, uncomment `10 => 'lesson1/students.php',` in `$weekPages` near the top of the generated file. Use only public-facing course pages. The check does not run the application or verify its database. To keep overrides when rebuilding, edit the same array in `techxp/course-links.php` before generating the file.
+
+## One HTML file for offline use
 
 The **root `index.html`** is the complete HTML version. Download this file alone, not `docs/index.html`. It embeds the images, fonts, scripts, weekly views and practice demos. No redirect, iframe, PHP configuration or database is needed for these views. External links open separate sites; this file does not restore separate databases or original server applications.
 
@@ -27,7 +33,7 @@ Run `python -m http.server 8080 --directory docs` or open `docs/index.html`. Git
 - `docs/projects.js` catalogs the public repositories. The project search includes every entry; weekly activities and case studies have dedicated sections. To update the GitHub profile after editing, run `node scripts/profile.cjs` then `node scripts/profile.cjs --check`. The profile generator targets the TechXP root.
 - `docs/quizzes.js` contains original practice sets, not official grades. Each entry specifies the prompt, options, zero-based answer index and explanation. Only the last practice score per quiz is stored in the current browser.
 - `docs/course.html` preserves the compact course index. Weeks 2, 3, 4, 6, 13 and 14 are adapted from the original static labs. Other entries link to an existing live view, an interactive exercise, or the Week 17 checklist. The WST & ADS placeholder links to the course index. The compilation tooling repository links to the activities section.
-- **Try demo** is an in-memory sample, not the PHP implementation. Case-study changes reset on reload. **Open original** uses the first nonempty readable entry page in the known TechXP folders. This confirms a file, not a database connection or a successful HTTP response. The Week 18 PHP application has its own [deployment checklist](DEPLOY.md).
+- **Try demo** is an in-memory sample, not the PHP implementation. Case-study changes reset on reload. **TechXP app** uses the first nonempty readable entry page in the known TechXP folders. This confirms a file, not a database connection or a successful HTTP response. The Week 18 PHP application has its own [deployment checklist](DEPLOY.md).
 
 The portrait comes from [Geahid’s student portfolio](https://github.com/geahid/geahid-portfolio). The engraved campus is an original AI illustration, not a photograph of the university. Inter, Source Serif 4 and Lucide icons are used under the licenses in `docs/assets/`.
 

@@ -88,7 +88,7 @@ Browse **33 public repositories** by collection. The [standalone Week 18 reposit
 
 | Project | What’s inside | Tools | View |
 |:---|:---|:---|:---|
-| [Developer Portfolio](https://github.com/geahid/geahid.github.io) | My personal web development portfolio on GitHub Pages. | HTML · CSS · JavaScript | [Live view](https://geahid.github.io/) |
+| [Developer Portfolio](https://github.com/geahid/geahid.github.io) | Cutting frames. Writing code. My work in web apps, photography, video and networking. | HTML · CSS · JavaScript | [Live view](https://2450114.techxp.me/#portfolio) |
 | [Student Portfolio](https://github.com/geahid/geahid-portfolio) | My student introduction, projects and early web design work. | HTML · CSS · JavaScript | [Live view](https://geahid.github.io/geahid-portfolio/) |
 | [Armina Portfolio](https://github.com/geahid/armina-portfolio) | A personal portfolio website built with HTML and CSS. | HTML · CSS | [Live view](https://geahid.github.io/armina-portfolio/) |
 | [GitHub Profile](https://github.com/geahid/geahid) | The source for this project archive, my profile README and Week 18 coursework. | HTML · CSS · JavaScript | [Live view](https://2450114.techxp.me/index.html#portfolio) |

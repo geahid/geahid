@@ -26,7 +26,7 @@ function actions(p) {
   const links = node("div", null, { className: "project-links" });
   for (const [label, href] of [...p.views, ["GitHub source", p.url]]) {
     const internal = href.startsWith("index.html#");
-    const link = node("a", label === "TechXP" ? "Open original" : label, {
+    const link = node("a", label === "TechXP" ? "TechXP app" : label, {
       href: internal ? href.slice("index.html".length) : href,
       target: internal ? "_self" : "_blank",
       rel: "noopener noreferrer",

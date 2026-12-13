@@ -275,7 +275,7 @@ function show() {
     "Interactive sample only. Use fictional data. Changes reset on refresh and never reach the original server.";
   const links = document.querySelector(".project-links");
   const hosted = project.views.find(([label]) => label === "TechXP");
-  if (hosted) element(links, "a", "Original on TechXP ↗", { href: hosted[1] });
+  if (hosted) element(links, "a", "TechXP app ↗", { href: hosted[1] });
   element(links, "a", "View source ↗", { href: project.url });
   const schema = records[study ? "case" + study : "week" + week];
   if (schema) manager(schema);

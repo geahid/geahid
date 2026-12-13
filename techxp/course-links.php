@@ -1,6 +1,12 @@
 <?php
 // Only return existing, named public entry pages. Never include or execute a lab.
-header('Content-Type: application/javascript; charset=UTF-8');
+// Optional: enter a custom page relative to its week folder, without a leading slash.
+$weekPages = [
+    // 10 => 'lesson1/students.php',
+];
+
+$inline = defined('TECHXP_STANDALONE');
+header('Content-Type: ' . ($inline ? 'text/html' : 'application/javascript') . '; charset=UTF-8');
 header('Cache-Control: no-store');
 header('X-Content-Type-Options: nosniff');
 ini_set('display_errors', '0');
@@ -10,7 +16,7 @@ function findEntry(array $folders, array $files): ?string
     foreach ($folders as $folder) {
         foreach ($files as $file) {
             $path = $folder . '/' . $file;
-            $local = ($_SERVER['DOCUMENT_ROOT'] ?: __DIR__) . '/' . $path;
+            $local = (($_SERVER['DOCUMENT_ROOT'] ?? '') ?: __DIR__) . '/' . $path;
             if (is_file($local) && is_readable($local) && filesize($local) > 0) {
                 return '/' . implode('/', array_map('rawurlencode', explode('/', $path)));
             }
@@ -46,9 +52,16 @@ $alternatives = [
 for ($week = 2; $week <= 18; $week++) {
     $repo = "WST-WEEK{$week}-LAB";
     $folder = "week$week";
+    $files = array_merge($index, $alternatives[$week] ?? []);
+    $preferred = $weekPages[$week] ?? '';
+    if (preg_match('~^[a-z0-9 _-]+(?:/[a-z0-9 _-]+)*\.(?:php|html?)$~iD', $preferred)) {
+        array_unshift($files, $preferred);
+    }
     $entries[$repo] = findEntry([
         $folder, "Week$week", sprintf('week%02d', $week), "$folder/$folder",
         "$folder/$repo-main", "$folder/$repo-main/$folder", "$repo-main", "$repo-main/$folder"
-    ], array_merge($index, $alternatives[$week] ?? []));
+    ], $files);
 }
-echo 'window.techxpEntries = ', json_encode($entries, JSON_UNESCAPED_SLASHES), ';';
+if (!$inline) {
+    echo 'window.techxpEntries = ', json_encode($entries, JSON_UNESCAPED_SLASHES), ';';
+}

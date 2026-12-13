@@ -1,7 +1,7 @@
 // External destinations come from GitHub Pages metadata, project homepages and case-study READMEs.
 
 const published = {
-  "geahid.github.io": "https://geahid.github.io/",
+  "geahid.github.io": "portfolio.html?portfolio=intro",
   geahid: "index.html#portfolio",
 };
 for (const repo of [
@@ -17,7 +17,7 @@ for (const repo of [
 function views(repo) {
   const links = localViews(repo);
   const original = globalThis.techxpEntries?.[repo];
-  if (original) links.unshift(["TechXP", original]);
+  if (original) links.push(["TechXP", original]);
   return links;
 }
 function localViews(repo) {
@@ -67,7 +67,7 @@ const projects = [
     "geahid.github.io",
     "Developer Portfolio",
     "Personal",
-    "My personal web development portfolio on GitHub Pages.",
+    "Cutting frames. Writing code. My work in web apps, photography, video and networking.",
     "HTML · CSS · JavaScript",
   ],
   [

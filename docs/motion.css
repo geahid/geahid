@@ -1,0 +1,367 @@
+/* Painted before the large embedded assets are parsed. Keep scroll positioning
+   instant until anchors have been restored and the correct view is mounted. */
+html[data-screen="loading"] {
+  scroll-behavior: auto;
+  background: #0b2b26;
+}
+html[data-screen="loading"] body {
+  visibility: hidden;
+}
+html[data-screen="loading"]::before,
+html[data-screen="loading"]::after {
+  content: "";
+  position: fixed;
+  z-index: 2147483646;
+  inset: 0;
+  pointer-events: none;
+}
+html[data-screen="loading"]::before {
+  content: "GA";
+  background: radial-gradient(ellipse at center, #133e35, #092620 75%);
+  color: #f0bc6b;
+  display: grid;
+  place-items: center;
+  font:
+    italic 34px/1 Georgia,
+    serif;
+  letter-spacing: -0.13em;
+  padding-right: 5px;
+}
+html[data-screen="loading"]::after {
+  margin: auto;
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  border: 1px solid #efc47a42;
+  border-top: 2px solid #f0bc6b;
+  border-left-color: #efc47a99;
+  box-shadow:
+    0 0 0 7px #efc47a0a,
+    0 0 36px #efc47a12;
+}
+html.gsa-screen[data-screen="loading"]::before {
+  content: "GSA";
+  font:
+    bold 23px Arial,
+    sans-serif;
+  letter-spacing: -0.06em;
+  padding: 0;
+  background: #070707;
+  color: #eee;
+}
+html.gsa-screen[data-screen="loading"]::after {
+  filter: grayscale(1);
+}
+.scene img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+@keyframes orbit {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes enter {
+  from {
+    opacity: 0;
+    translate: 0 13px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+@keyframes awaken {
+  from {
+    opacity: 0;
+    scale: 0.97;
+  }
+  to {
+    opacity: 1;
+    scale: 1;
+  }
+}
+@keyframes curtain {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+@keyframes star {
+  0%,
+  100% {
+    scale: 0.55;
+    opacity: 0.15;
+  }
+  50% {
+    scale: 1.15;
+    opacity: 1;
+  }
+}
+@keyframes glint {
+  from {
+    background-position: 150% 50%;
+  }
+  to {
+    background-position: -50% 50%;
+  }
+}
+@keyframes answer {
+  50% {
+    scale: 1.02;
+  }
+}
+@keyframes line-in {
+  from {
+    scale: 0 1;
+  }
+  to {
+    scale: 1 1;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html[data-screen="loading"]::after {
+    animation: orbit 0.85s linear infinite;
+  }
+  html[data-screen="loading"] body * {
+    animation-play-state: paused !important;
+  }
+  html[data-screen="ready"]::before,
+  html.departing::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 2147483645;
+    background: #0b2b26;
+    pointer-events: none;
+    opacity: 0;
+    animation: curtain 0.28s ease-out;
+  }
+  html.gsa-screen[data-screen="ready"]::before,
+  html.gsa-screen.departing::after {
+    background: #090909;
+  }
+  html.departing::after {
+    animation: curtain 0.16s ease-out reverse forwards;
+  }
+  html[data-screen="ready"] .intro > * {
+    animation: enter 0.58s cubic-bezier(0.2, 0.75, 0.24, 1) backwards;
+  }
+  html[data-screen="ready"] .intro h1 {
+    animation-delay: 0.08s;
+  }
+  html[data-screen="ready"] .intro p {
+    animation-delay: 0.15s;
+  }
+  html[data-screen="ready"] .intro .actions {
+    animation-delay: 0.21s;
+  }
+  .intro h1 em {
+    background: linear-gradient(
+        105deg,
+        var(--gold) 41%,
+        #fff3c9 50%,
+        var(--gold) 59%
+      )
+      150% 50% / 260% 100%;
+    color: transparent;
+    background-clip: text;
+    animation: glint 2.5s 0.6s ease-in-out;
+  }
+  html[data-screen="ready"] .scene {
+    animation: awaken 0.95s ease-out backwards;
+    translate: var(--offset-x, 0px) var(--offset-y, 0px);
+    transition: translate 0.55s ease-out;
+  }
+  .scene i {
+    position: absolute;
+    top: 16%;
+    left: 19%;
+    width: 2.2%;
+    aspect-ratio: 1;
+    background: #ffe5ab;
+    clip-path: polygon(
+      50% 0,
+      60% 41%,
+      100% 50%,
+      60% 59%,
+      50% 100%,
+      40% 59%,
+      0 50%,
+      40% 41%
+    );
+    animation: star 3s ease-in-out infinite;
+  }
+  .scene i:nth-of-type(2) {
+    top: 11%;
+    left: 65%;
+    animation-delay: -1.2s;
+    width: 1.7%;
+  }
+  .scene i:nth-of-type(3) {
+    top: 29%;
+    left: 85%;
+    animation-delay: -0.7s;
+    width: 2.6%;
+  }
+  .scene i:nth-of-type(4) {
+    top: 32%;
+    left: 26%;
+    animation-delay: -2s;
+    width: 1.3%;
+  }
+  .scene i:nth-of-type(5) {
+    top: 24%;
+    left: 74%;
+    animation-delay: -1.7s;
+    width: 1.2%;
+  }
+  .arrived,
+  #stage,
+  #question > *:not(button),
+  #nav.open li,
+  #sections.expanded a,
+  details[open] > .info,
+  details[open] > p,
+  .records article,
+  #stage output {
+    animation: enter 0.45s ease-out backwards;
+  }
+  .eyebrow.arrived::before {
+    transform-origin: left;
+    animation: line-in 0.65s ease-out;
+  }
+  .stats.arrived a {
+    animation: enter 0.48s ease-out backwards;
+  }
+  .grid article,
+  dialog[open],
+  #nav.open,
+  #sections.expanded,
+  html[data-screen="ready"] .mk .ring {
+    animation: awaken 0.35s ease-out backwards;
+  }
+  .grid article:nth-child(3n + 2),
+  .stats.arrived a:nth-child(2) {
+    animation-delay: 60ms;
+  }
+  .grid article:nth-child(3n),
+  .stats.arrived a:nth-child(3) {
+    animation-delay: 110ms;
+  }
+  .stats.arrived a:nth-child(4) {
+    animation-delay: 160ms;
+  }
+  .button,
+  .btn,
+  .github,
+  #filters button,
+  #weeks a,
+  .grid article,
+  .options button,
+  .row h3,
+  summary h3,
+  .stats svg,
+  .project-links svg,
+  .text-link svg,
+  .actions svg,
+  .up,
+  #stage button,
+  #quiz-list button,
+  .search {
+    transition:
+      translate 0.22s,
+      scale 0.22s,
+      box-shadow 0.22s,
+      background-color 0.22s,
+      border-color 0.22s,
+      color 0.22s;
+  }
+  .options button.correct {
+    animation: answer 0.34s ease-out;
+  }
+  .options button {
+    transition:
+      background-color 0.22s,
+      border-color 0.22s,
+      translate 0.2s;
+  }
+  .search:focus-within {
+    box-shadow: 0 0 0 4px #f0bc6b14;
+  }
+  button:active,
+  .button:active,
+  .btn:active,
+  #weeks a:active {
+    scale: 0.96;
+  }
+  @media (hover: hover) {
+    .button:hover,
+    .github:hover,
+    .btn:hover,
+    #weeks a:hover,
+    .up:hover,
+    #stage button:hover,
+    .options button:not(:disabled):hover {
+      translate: 0 -3px;
+    }
+    .actions .button:hover {
+      box-shadow: 0 8px 25px #efc47a28;
+    }
+    .actions a:hover svg,
+    .project-links a:hover svg {
+      translate: 3px -3px;
+    }
+    .actions a[href="#activities"]:hover svg {
+      translate: 0 4px;
+    }
+    .stats a:hover svg {
+      translate: 0 -4px;
+      scale: 1.08;
+    }
+    summary:hover h3,
+    .row:hover h3,
+    #quiz-list button:hover {
+      translate: 5px 0;
+    }
+    .grid article:hover {
+      translate: 0 -4px;
+      background-color: #f0bc6b08;
+      border-color: #f0bc6b80;
+      box-shadow: 0 12px 28px #00181433;
+    }
+    .grid article:focus-within {
+      border-color: var(--gold);
+    }
+  }
+  @supports (animation-timeline: scroll()) {
+    #overview::after {
+      content: "";
+      position: fixed;
+      z-index: 4;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      pointer-events: none;
+      background: var(--gold);
+      transform-origin: left;
+      animation: line-in linear both;
+      animation-timeline: scroll(root);
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
