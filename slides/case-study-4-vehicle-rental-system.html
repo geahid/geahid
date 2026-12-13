@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Case Study 4 – Vehicle Rental Information System (Slides)</title>
+<style>
+  :root {
+    --bg: #f5f6f8;
+    --paper: #ffffff;
+    --ink: #1a1a1a;
+    --muted: #5f6368;
+    --line: #d7dbe0;
+    --line2: #e7e9ec;
+    --accent: #1a73e8;
+    --accent-soft: #e8f1fe;
+    --code-bg: #f7f8fa;
+    --shadow: 0 8px 28px rgba(0,0,0,0.08);
+  }
+  * { box-sizing: border-box; }
+  html, body { margin:0; padding:0; background:var(--bg); color:var(--ink); font-family: Arial, Helvetica, sans-serif; }
+  body { overflow:hidden; }
+  .deck { position:relative; width:100vw; height:100vh; }
+  .slide {
+    display:none; position:absolute; inset:0; padding:28px;
+  }
+  .slide.active { display:flex; align-items:center; justify-content:center; }
+  .slide-inner {
+    width:min(1500px, calc(100vw - 56px));
+    height:min(844px, calc(100vh - 56px));
+    background:var(--paper);
+    border:1px solid var(--line);
+    border-radius:10px;
+    box-shadow:var(--shadow);
+    padding:28px 36px 18px 36px;
+    display:flex; flex-direction:column;
+    overflow:hidden;
+  }
+  .topbar {
+    display:flex; justify-content:space-between; align-items:center;
+    padding-bottom:14px; border-bottom:1px solid var(--line2);
+    margin-bottom:18px; font-size:14px; color:var(--muted);
+  }
+  .brand { font-weight:600; letter-spacing:0.2px; }
+  .slide-num { font-variant-numeric: tabular-nums; }
+  .content { flex:1; min-height:0; overflow:hidden; }
+  .file-label {
+    display:inline-block; font-size:13px; color:var(--accent); font-weight:700;
+    text-transform:uppercase; letter-spacing:0.8px; margin-bottom:8px;
+  }
+  h1 { font-size:46px; line-height:1.15; margin:10px 0 10px 0; color:#111; }
+  h2 { font-size:34px; line-height:1.2; margin:0 0 18px 0; color:#111; }
+  h3 { font-size:15px; margin:0 0 8px 0; color:#333; font-weight:700; }
+  p { margin:0 0 10px 0; }
+  .eyebrow { font-size:15px; color:var(--muted); margin-bottom:8px; }
+  .presenter { font-size:22px; margin-top:8px; }
+  .meta { font-size:16px; color:var(--muted); margin-top:10px; }
+  .url-box {
+    margin-top:26px; padding:16px 18px; background:#fafafa; border:1px solid var(--line);
+    border-left:5px solid var(--accent); border-radius:6px; max-width:1100px;
+  }
+  .url-label { display:block; font-size:12px; color:var(--muted); text-transform:uppercase; letter-spacing:0.6px; margin-bottom:6px; }
+  .url { font-size:20px; color:var(--accent); word-break:break-all; text-decoration:none; }
+  .url:hover { text-decoration:underline; }
+  .hint { margin-top:26px; font-size:15px; color:var(--muted); }
+  .title-card { padding:24px 10px; }
+
+  .two-col { display:grid; grid-template-columns:1fr 1fr; gap:22px; align-items:start; }
+  .code {
+    margin:0; padding:16px 18px; background:var(--code-bg); border:1px solid var(--line);
+    border-radius:6px; overflow:auto; max-height:470px;
+    font-family: Consolas, "Courier New", monospace; font-size:15px; line-height:1.55; color:#1f2937;
+    white-space:pre-wrap; word-break:break-word;
+  }
+  .code code { font-family:inherit; }
+  .callout {
+    margin-top:16px; padding:12px 14px; background:var(--accent-soft);
+    border:1px solid #cfe0fc; border-left:5px solid var(--accent); border-radius:6px;
+    font-size:15px; color:#1f3b66;
+  }
+  .callout code { background:#eef4ff; padding:1px 5px; border-radius:4px; }
+  .muted { color:var(--muted); }
+  .bullets { margin:8px 0 0 20px; padding:0; font-size:20px; line-height:1.8; }
+  .bullets li { margin-bottom:6px; }
+  .bullets code { font-family: Consolas, "Courier New", monospace; font-size:0.92em; background:#f3f4f6; padding:1px 5px; border-radius:4px; }
+
+  .summary-grid { display:grid; grid-template-columns:repeat(4, 1fr); gap:16px; margin-top:10px; }
+  .summary-card { border:1px solid var(--line); border-radius:8px; padding:18px 16px; background:#fbfcfd; }
+  .summary-card .k { font-size:14px; font-weight:800; color:var(--accent); letter-spacing:0.8px; margin-bottom:10px; }
+  .summary-card .v { font-size:22px; font-weight:700; margin-bottom:10px; color:#222; }
+  .summary-card .s { font-size:14px; color:var(--muted); }
+  .summary-card code { font-family: Consolas, "Courier New", monospace; background:#f3f4f6; padding:1px 5px; border-radius:4px; }
+  .closing { margin-top:22px; font-size:24px; font-weight:700; color:#222; }
+
+  .notes-panel {
+    margin-top:14px; padding:16px 22px; background:#1f2937; border:1px solid #111827;
+    border-radius:8px; max-height:140px; overflow:auto;
+  }
+  .notes-panel.hidden { display:none; }
+  .notes-label { font-size:11px; font-weight:700; color:#9ca3af; text-transform:uppercase; letter-spacing:0.7px; margin-bottom:8px; }
+  .notes-text { font-size:20px; line-height:1.55; color:#f9fafb; white-space:pre-wrap; text-align:center; font-weight:500; }
+
+  .controls {
+    position:fixed; left:50%; bottom:14px; transform:translateX(-50%);
+    display:flex; gap:10px; align-items:center;
+    background:rgba(255,255,255,0.96); border:1px solid var(--line); border-radius:999px;
+    padding:8px 14px; box-shadow:0 4px 14px rgba(0,0,0,0.08); z-index:50;
+    font-size:14px; color:#333;
+  }
+  .controls button {
+    border:1px solid var(--line); background:#fff; color:#222; padding:8px 12px; border-radius:8px;
+    cursor:pointer; font-size:14px;
+  }
+  .controls button:hover { background:#f6f8fa; }
+  .controls .hintkeys { color:var(--muted); font-size:12px; margin-left:8px; }
+  @media (max-width: 1100px) {
+    body { overflow:auto; }
+    .deck { height:auto; }
+    .slide { position:relative; display:block; padding:14px; }
+    .slide-inner { height:auto; width:auto; }
+    .two-col, .summary-grid { grid-template-columns:1fr; }
+    .controls { position:sticky; bottom:10px; }
+  }
+  @media print {
+    body { overflow:visible; background:#fff; }
+    .slide { display:block !important; position:relative; page-break-after:always; padding:0; height:auto; }
+    .slide-inner { width:100%; height:100vh; box-shadow:none; }
+    .controls { display:none; }
+    .notes-panel { display:none !important; }
+  }
+</style>
+</head>
+<body>
+<div class="deck" id="deck">
+
+<section class="slide" data-slide="1">
+  <div class="slide-inner">
+    <div class="topbar">
+      <div class="brand">Case Study 4 · Vehicle Rental Information System</div>
+      <div class="slide-num">1 / 10</div>
+    </div>
+    <div class="content">
+      <div class="file-label">Slide 1 · Introduction</div>
+      <h2>Vehicle Rental Information System</h2>
+      
+        <div class="title-card">
+          <p class="eyebrow">BS Information Technology – 3rd Year</p>
+          <h1>Vehicle Rental Information System</h1>
+          <p class="presenter">Presenter: <strong>Geahid S. Agao</strong></p>
+          <p class="meta">PHP + MySQL · CRUD Information System</p>
+          <div class="url-box">
+            <span class="url-label">Live website</span>
+            <a class="url" href="https://2450114.techxp.me/vehicle-rental-system/index.php" target="_blank">https://2450114.techxp.me/vehicle-rental-system/index.php</a>
+          </div>
+          <p class="hint">During recording: open this live URL on Slide 1, then switch to your code editor for Slides 2–9.</p>
+        </div>
+        
+    </div>
+    <div class="notes-panel" id="notes-1">
+      <div class="notes-label">Subtitles</div>
+      <div class="notes-text">Good day, everyone. I am Geahid S. Agao, a third-year BS Information Technology student. Today, I will present my Vehicle Rental Information System. This system was developed using PHP and MySQL. Its purpose is to manage vehicle rental records. The main fields in this system are Customer Name, Vehicle Plate, Rental Start, Return Date. I will explain the important PHP files, the database structure, and how the system performs create, read, update, and delete operations.</div>
+    </div>
+  </div>
+</section>
+
+
+<section class="slide" data-slide="2">
+  <div class="slide-inner">
+    <div class="topbar">
+      <div class="brand">Case Study 4 · Vehicle Rental Information System</div>
+      <div class="slide-num">2 / 10</div>
+    </div>
+    <div class="content">
+      <div class="file-label">Slide 2 · config.php</div>
+      <h2>Database connection &amp; helpers</h2>
+      
+        <div class="two-col">
+          <div>
+            <h3>PDO connection</h3>
+            <pre class="code"><code>$host = &#x27;localhost&#x27;;
+$dbName = &#x27;agao2450114&#x27;;
+$username = &#x27;agao2450114&#x27;;
+$password = &#x27;********&#x27;;
+
+// ---- Local XAMPP settings: comment out the four lines above and use these instead ----
+// $host = &#x27;localhost&#x27;;
+// $dbName = &#x27;vehicle_rental_db&#x27;;
+// $username = &#x27;root&#x27;;
+// $password = &#x27;&#x27;;
+
+// Set to true only while fixing a connection problem, then set it back to false.
+$debug = true;
+
+try {
+    $pdo = new PDO(
+        &quot;mysql:host=$host;dbname=$dbName;charset=utf8mb4&quot;,
+        $username,
+        $password,
+        [
+            PDO::ATTR_ERRMODE =&gt; PDO::ERRMODE_EXCEPTION,
+            PDO::ATTR_DEFAULT_FETCH_MODE =&gt; PDO::FETCH_ASSOC
+        ]
+    );
+} catch (PDOException $e) {
+    if ($debug) {
+        exit(&#x27;Connection failed: &#x27; . $e-&gt;getMessage());
+    }
+    exit(&#x27;Database connection failed. Check config.php.&#x27;);
+}</code></pre>
+          </div>
+          <div>
+            <h3>Helper functions</h3>
+            <pre class="code"><code>// Escape database text before printing it in HTML.
+function e($value) {
+    return htmlspecialchars((string)$value, ENT_QUOTES, &#x27;UTF-8&#x27;);
+}
+
+// Return a positive integer ID, or 0 when the value is missing or invalid.
+function getRecordId($value) {
+    $id = filter_var($value, FILTER_VALIDATE_INT);
+    return ($id !== false &amp;&amp; $id &gt; 0) ? $id : 0;
+}
+
+// Read one trimmed text value from POST (an empty string if missing).
+function postValue($name) {
+    $value = $_POST[$name] ?? &#x27;&#x27;;
+    return is_string($value) ? trim($value) : &#x27;&#x27;;
+}
+
+// Character count that also works for non-English text.
+function textLength($value) {
+    return function_exists(&#x27;mb_strlen&#x27;) ? mb_strlen($value, &#x27;UTF-8&#x27;) : strlen($value);
+}
+
+function isValidDate($value) {
+    $date = DateTime::createFromFormat(&#x27;Y-m-d&#x27;, $value);
+    return $date !== false &amp;&amp; $date-&gt;format(&#x27;Y-m-d&#x27;) === $value;
+}</code></pre>
+          </div>
+        </div>
+        <div class="callout"><strong>Key point:</strong> PDO + prepared statements for DB access; <code>e()</code> for safe output; <code>getRecordId()</code> for safe IDs. <span class="muted">(Do not read the password aloud.)</span></div>
+        
+    </div>
+    <div class="notes-panel" id="notes-2">
+      <div class="notes-label">Subtitles</div>
+      <div class="notes-text">First is config.php. This file connects the PHP application to the MySQL database. The hosting settings point to the agao2450114 database on localhost, and the file also includes commented local XAMPP settings for vehicle_rental_db. I used PDO to connect to MySQL. PDO::ATTR_ERRMODE is set to ERRMODE_EXCEPTION so database errors throw exceptions, and ATTR_DEFAULT_FETCH_MODE is FETCH_ASSOC so rows come back as associative arrays. There is also a debug flag for connection troubleshooting. The helper functions are important: e() escapes output with htmlspecialchars to prevent XSS, getRecordId() validates IDs as positive integers, postValue() trims POST input safely, and textLength() uses mb_strlen when available. This config also defines isValidDate(), which uses DateTime::createFromFormat to make sure the date is a real YYYY-MM-DD date.</div>
+    </div>
+  </div>
+</section>
+
+
+<section class="slide" data-slide="3">
+  <div class="slide-inner">
+    <div class="topbar">
+      <div class="brand">Case Study 4 · Vehicle Rental Information System</div>
+      <div class="slide-num">3 / 10</div>
+    </div>
+    <div class="content">
+      <div class="file-label">Slide 3 · index.php</div>
+      <h2>List records (READ)</h2>
+      
+        <div class="two-col">
+          <div>
+            <h3>Query</h3>
+            <pre class="code"><code>require_once &#x27;config.php&#x27;;
+
+$records = $pdo-&gt;query(&#x27;SELECT id, customer_name, vehicle_plate, rental_start, return_date FROM rentals ORDER BY id DESC&#x27;)-&gt;fetchAll();</code></pre>
+          </div>
+          <div>
+            <h3>Render rows</h3>
+            <pre class="code"><code>&lt;?php foreach ($records as $record): ?&gt;
+    &lt;tr&gt;
+        &lt;td&gt;&lt;?= e($record[&#x27;customer_name&#x27;]) ?&gt;&lt;/td&gt;
+        &lt;td&gt;&lt;?= e($record[&#x27;vehicle_plate&#x27;]) ?&gt;&lt;/td&gt;
+        &lt;td&gt;&lt;?= e($record[&#x27;rental_start&#x27;]) ?&gt;&lt;/td&gt;
+        &lt;!-- ... other columns ... --&gt;
+        &lt;td&gt;
+            &lt;a href=&quot;view.php?id=&lt;?= e($record[&#x27;id&#x27;]) ?&gt;&quot;&gt;View&lt;/a&gt; |
+            &lt;a href=&quot;edit.php?id=&lt;?= e($record[&#x27;id&#x27;]) ?&gt;&quot;&gt;Edit&lt;/a&gt; |
+            &lt;a href=&quot;delete.php?id=&lt;?= e($record[&#x27;id&#x27;]) ?&gt;&quot;&gt;Delete&lt;/a&gt;
+        &lt;/td&gt;
+    &lt;/tr&gt;
+&lt;?php endforeach; ?&gt;</code></pre>
+          </div>
+        </div>
+        <div class="callout"><strong>Flow:</strong> load config → SELECT all records (newest first) → <code>fetchAll()</code> → <code>foreach</code> renders table rows with View/Edit/Delete links.</div>
+        
+    </div>
+    <div class="notes-panel" id="notes-3">
+      <div class="notes-label">Subtitles</div>
+      <div class="notes-text">Next is index.php. This is the main page of the system. require_once loads the database connection and helper functions. The SQL query selects records from the rentals table and orders them by id DESC so the newest record appears first. fetchAll() retrieves all rows. The page checks if there are records; if none, it shows No records found. Otherwise a foreach loop renders each row in an HTML table. The table displays Customer Name, Vehicle Plate, Rental Start, Return Date, plus View, Edit, and Delete action links. Every displayed value goes through e() for safe output.</div>
+    </div>
+  </div>
+</section>
+
+
+<section class="slide" data-slide="4">
+  <div class="slide-inner">
+    <div class="topbar">
+      <div class="brand">Case Study 4 · Vehicle Rental Information System</div>
+      <div class="slide-num">4 / 10</div>
+    </div>
+    <div class="content">
+      <div class="file-label">Slide 4 · create.php</div>
+      <h2>Add a record (CREATE)</h2>
+      
+        <div class="two-col">
+          <div>
+            <h3>Validate input (POST)</h3>
+            <pre class="code"><code>if ($_SERVER[&#x27;REQUEST_METHOD&#x27;] === &#x27;POST&#x27;) {
+    $values[&#x27;customer_name&#x27;] = postValue(&#x27;customer_name&#x27;);
+    if ($values[&#x27;customer_name&#x27;] === &#x27;&#x27;) {
+        $errors[] = &#x27;Customer Name is required.&#x27;;
+    } elseif (textLength($values[&#x27;customer_name&#x27;]) &gt; 100) {
+    // ... validate other fields ...</code></pre>
+          </div>
+          <div>
+            <h3>Insert with prepared statement</h3>
+            <pre class="code"><code>        $stmt = $pdo-&gt;prepare(&#x27;INSERT INTO rentals (customer_name, vehicle_plate, rental_start, return_date) VALUES (:customer_name, :vehicle_plate, :rental_start, :return_date)&#x27;);
+        $stmt-&gt;execute([
+            &#x27;customer_name&#x27; =&gt; $values[&#x27;customer_name&#x27;],
+            &#x27;vehicle_plate&#x27; =&gt; $values[&#x27;vehicle_plate&#x27;],
+            &#x27;rental_start&#x27; =&gt; $values[&#x27;rental_start&#x27;],
+            &#x27;return_date&#x27; =&gt; $values[&#x27;return_date&#x27;]
+        ]);
+        header(&#x27;Location: index.php&#x27;);
+        exit;
+    }</code></pre>
+          </div>
+        </div>
+        <div class="callout"><strong>Case rule:</strong> Both dates must be real YYYY-MM-DD dates and return date must be later than rental start.</div>
+        
+    </div>
+    <div class="notes-panel" id="notes-4">
+      <div class="notes-label">Subtitles</div>
+      <div class="notes-text">The create.php file adds a new record. When the request method is POST, the code reads each field using postValue(), which trims the input. It validates required fields and maximum lengths. Both dates must be real YYYY-MM-DD dates and return date must be later than rental start. If there are no errors, the code prepares an INSERT INTO rentals statement with named placeholders. Using a prepared statement keeps SQL structure separate from user input. execute() runs the statement with validated values, then the page redirects back to index.php. The form also uses e() when redisplaying values so the output stays safe.</div>
+    </div>
+  </div>
+</section>
+
+
+<section class="slide" data-slide="5">
+  <div class="slide-inner">
+    <div class="topbar">
+      <div class="brand">Case Study 4 · Vehicle Rental Information System</div>
+      <div class="slide-num">5 / 10</div>
+    </div>
+    <div class="content">
+      <div class="file-label">Slide 5 · view.php</div>
+      <h2>View one record (READ)</h2>
+      
+        <div class="two-col">
+          <div>
+            <h3>Fetch the selected record</h3>
+            <pre class="code"><code>$id = getRecordId($_GET[&#x27;id&#x27;] ?? 0);
+if (!$id) {
+    exit(&#x27;Record not found. &lt;a href=&quot;index.php&quot;&gt;Back&lt;/a&gt;&#x27;);
+}
+
+$stmt = $pdo-&gt;prepare(&#x27;SELECT id, customer_name, vehicle_plate, rental_start, return_date FROM rentals WHERE id = :id&#x27;);
+$stmt-&gt;execute([&#x27;id&#x27; =&gt; $id]);
+$record = $stmt-&gt;fetch();
+if (!$record) {
+    exit(&#x27;Record not found. &lt;a href=&quot;index.php&quot;&gt;Back&lt;/a&gt;&#x27;);
+}</code></pre>
+          </div>
+          <div>
+            <h3>Display safely</h3>
+            <pre class="code"><code>&lt;p&gt;&lt;strong&gt;Customer Name:&lt;/strong&gt; &lt;?= e($record[&#x27;customer_name&#x27;]) ?&gt;&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Vehicle Plate:&lt;/strong&gt; &lt;?= e($record[&#x27;vehicle_plate&#x27;]) ?&gt;&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Rental Start:&lt;/strong&gt; &lt;?= e($record[&#x27;rental_start&#x27;]) ?&gt;&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Return Date:&lt;/strong&gt; &lt;?= e($record[&#x27;return_date&#x27;]) ?&gt;&lt;/p&gt;</code></pre>
+          </div>
+        </div>
+        <div class="callout"><strong>Safety:</strong> invalid/missing ID → “Record not found”. Output escaped with <code>e()</code>.</div>
+        
+    </div>
+    <div class="notes-panel" id="notes-5">
+      <div class="notes-label">Subtitles</div>
+      <div class="notes-text">view.php displays the full details of one record. It reads the ID from GET and validates it with getRecordId(). If the ID is missing or invalid, it stops and shows Record not found. It then prepares a SELECT statement for the rentals table with a named id placeholder, executes it, and calls fetch() to retrieve one row. If no row is found, it shows the same not-found message. Otherwise it displays the record fields: Customer Name, Vehicle Plate, Rental Start, Return Date. Every value is escaped with e() before being printed.</div>
+    </div>
+  </div>
+</section>
+
+
+<section class="slide" data-slide="6">
+  <div class="slide-inner">
+    <div class="topbar">
+      <div class="brand">Case Study 4 · Vehicle Rental Information System</div>
+      <div class="slide-num">6 / 10</div>
+    </div>
+    <div class="content">
+      <div class="file-label">Slide 6 · edit.php</div>
+      <h2>Update a record (UPDATE)</h2>
+      
+        <div class="two-col">
+          <div>
+            <h3>Load existing record</h3>
+            <pre class="code"><code>$isPost = $_SERVER[&#x27;REQUEST_METHOD&#x27;] === &#x27;POST&#x27;;
+$id = getRecordId($isPost ? ($_POST[&#x27;id&#x27;] ?? 0) : ($_GET[&#x27;id&#x27;] ?? 0));
+...
+$stmt = $pdo-&gt;prepare(&#x27;SELECT ... FROM rentals WHERE id = :id&#x27;);
+$stmt-&gt;execute([&#x27;id&#x27; =&gt; $id]);
+$record = $stmt-&gt;fetch();</code></pre>
+          </div>
+          <div>
+            <h3>Save changes</h3>
+            <pre class="code"><code>        $stmt = $pdo-&gt;prepare(&#x27;UPDATE rentals SET customer_name = :customer_name, vehicle_plate = :vehicle_plate, rental_start = :rental_start, return_date = :return_date WHERE id = :id&#x27;);
+        $stmt-&gt;execute([
+            &#x27;customer_name&#x27; =&gt; $values[&#x27;customer_name&#x27;],
+            &#x27;vehicle_plate&#x27; =&gt; $values[&#x27;vehicle_plate&#x27;],
+            &#x27;rental_start&#x27; =&gt; $values[&#x27;rental_start&#x27;],
+            &#x27;return_date&#x27; =&gt; $values[&#x27;return_date&#x27;],
+            &#x27;id&#x27; =&gt; $id
+        ]);
+        header(&#x27;Location: index.php&#x27;);
+        exit;
+    }</code></pre>
+          </div>
+        </div>
+        <div class="callout"><strong>Key point:</strong> same validation as create + <code>WHERE id = :id</code> ensures only the selected record is updated.</div>
+        
+    </div>
+    <div class="notes-panel" id="notes-6">
+      <div class="notes-label">Subtitles</div>
+      <div class="notes-text">edit.php updates an existing record. First, it determines the ID from POST when the form is submitted, or from GET when the page is first opened. It loads the existing record from the database; if it doesn&#x27;t exist, it shows Record not found. When the form is submitted, the code validates inputs using the same rules as create.php. Both dates must be real YYYY-MM-DD dates and return date must be later than rental start. If validation passes, it runs a prepared UPDATE statement with WHERE id = :id. The WHERE condition is critical because it limits the update to the selected record only. After a successful save, it redirects to index.php.</div>
+    </div>
+  </div>
+</section>
+
+
+<section class="slide" data-slide="7">
+  <div class="slide-inner">
+    <div class="topbar">
+      <div class="brand">Case Study 4 · Vehicle Rental Information System</div>
+      <div class="slide-num">7 / 10</div>
+    </div>
+    <div class="content">
+      <div class="file-label">Slide 7 · delete.php</div>
+      <h2>Delete a record (DELETE)</h2>
+      
+        <div class="two-col">
+          <div>
+            <h3>Delete after confirmation (POST)</h3>
+            <pre class="code"><code>// Delete only after the confirmation form is submitted with POST.
+if ($isPost &amp;&amp; isset($_POST[&#x27;confirm&#x27;])) {
+    $stmt = $pdo-&gt;prepare(&#x27;DELETE FROM rentals WHERE id = :id&#x27;);
+    $stmt-&gt;execute([&#x27;id&#x27; =&gt; $id]);
+    header(&#x27;Location: index.php&#x27;);
+    exit;
+}</code></pre>
+          </div>
+          <div>
+            <h3>Why this is safe</h3>
+            <ul class="bullets">
+              <li>Record is loaded first — user sees what will be deleted.</li>
+              <li>Deletion only runs on <code>POST</code> + <code>confirm</code>.</li>
+              <li>Prepared <code>DELETE ... WHERE id = :id</code> targets one record.</li>
+              <li>Cancel link goes back — no query runs.</li>
+              <li>Redirect after delete prevents resubmission.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="callout"><strong>Key point:</strong> delete is destructive, so it requires explicit confirmation via POST.</div>
+        
+    </div>
+    <div class="notes-panel" id="notes-7">
+      <div class="notes-label">Subtitles</div>
+      <div class="notes-text">delete.php removes a record safely. It first loads the record by ID and shows a confirmation page with key fields so the user can verify they are deleting the right record. The actual deletion only happens when the request is POST and the confirm value is present. Then it prepares DELETE FROM rentals WHERE id = :id and executes it. After deletion it redirects to the main list. If the user clicks Cancel, no DELETE query runs and the record stays in the database.</div>
+    </div>
+  </div>
+</section>
+
+
+<section class="slide" data-slide="8">
+  <div class="slide-inner">
+    <div class="topbar">
+      <div class="brand">Case Study 4 · Vehicle Rental Information System</div>
+      <div class="slide-num">8 / 10</div>
+    </div>
+    <div class="content">
+      <div class="file-label">Slide 8 · database.sql</div>
+      <h2>Database schema &amp; sample data</h2>
+      
+        <div class="two-col">
+          <div>
+            <h3>Table structure</h3>
+            <pre class="code"><code>CREATE TABLE rentals (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    customer_name VARCHAR(100) NOT NULL,
+    vehicle_plate VARCHAR(20) NOT NULL,
+    rental_start DATE NOT NULL,
+    return_date DATE NOT NULL
+);</code></pre>
+          </div>
+          <div>
+            <h3>Sample records</h3>
+            <pre class="code"><code>INSERT INTO rentals (customer_name, vehicle_plate, rental_start, return_date) VALUES
+(&#x27;Avery Tan&#x27;, &#x27;ABC-1234&#x27;, &#x27;2026-11-10&#x27;, &#x27;2026-11-12&#x27;),
+(&#x27;Sam Reyes&#x27;, &#x27;XYZ-5678&#x27;, &#x27;2026-11-15&#x27;, &#x27;2026-11-18&#x27;),
+(&#x27;Jamie Cruz&#x27;, &#x27;GHI-9012&#x27;, &#x27;2026-12-01&#x27;, &#x27;2026-12-05&#x27;);</code></pre>
+          </div>
+        </div>
+        <div class="callout"><strong>Notes:</strong> <code>id</code> is AUTO_INCREMENT PRIMARY KEY. <code>DROP TABLE IF EXISTS</code> allows clean re-import. Hosting DB is <code>agao2450114</code>; local XAMPP DB is <code>vehicle_rental_db</code>.</div>
+        
+    </div>
+    <div class="notes-panel" id="notes-8">
+      <div class="notes-label">Subtitles</div>
+      <div class="notes-text">database.sql defines the database structure for the system. The main table is rentals. The id column is an INT AUTO_INCREMENT PRIMARY KEY, which gives every record a unique identifier automatically. The other columns match the system fields: customer_name, vehicle_plate, rental_start, return_date. The file also includes DROP TABLE IF EXISTS so the script can be re-imported cleanly. The INSERT INTO statements add sample records so the system can be tested immediately after import. On hosting the database name is agao2450114, so the CREATE DATABASE and USE lines are commented out. For local XAMPP setup, those lines can be uncommented to create vehicle_rental_db.</div>
+    </div>
+  </div>
+</section>
+
+
+<section class="slide" data-slide="9">
+  <div class="slide-inner">
+    <div class="topbar">
+      <div class="brand">Case Study 4 · Vehicle Rental Information System</div>
+      <div class="slide-num">9 / 10</div>
+    </div>
+    <div class="content">
+      <div class="file-label">Slide 9 · README.md</div>
+      <h2>Setup &amp; documentation</h2>
+      
+        <div class="two-col">
+          <div>
+            <h3>README (excerpt)</h3>
+            <pre class="code"><code># Vehicle Rental Information System
+## Requirements
+Local PHP server with PDO MySQL support and a MySQL database.
+## Database
+Database name: vehicle_rental_db (on the techxp.me hosting, the provided database agao2450114 is used instead)
+Main table: rentals
+## Setup
+1. Place the project folder in the web server&#x27;s document root (htdocs for XAMPP, or the site root on the hosting).
+2. Import database.sql in phpMyAdmin. On the hosting, select the agao2450114 database first and keep the two CREATE DATABASE / USE lines commented out. On a fresh local MySQL, remove the leading &quot;-- &quot; from those two lines.
+3. Set the database name and credentials in config.php. The hosting settings are active by default; the local XAMPP settings (root, empty password, vehicle_rental_db) are included as comments.
+4. Open the local URL below (or the hosted URL: https://2450114.techxp.me/vehicle-rental-system/index.php).
+## Local URL
+http://localhost/vehicle-rental-system/index.php
+## Features
+Create, list, view, edit, delete, and case-specific validation. Both dates must be real YYYY-MM-DD dates and the return date must be later than the rental start. Records are saved with PDO prepared statements, changes use POST, saved values are escaped before display, and invalid or missing IDs show &quot;Record not found&quot;.</code></pre>
+          </div>
+          <div>
+            <h3>How to run locally</h3>
+            <ol class="bullets">
+              <li>Place folder in XAMPP <code>htdocs</code>.</li>
+              <li>Start <strong>Apache</strong> and <strong>MySQL</strong>.</li>
+              <li>Import <code>database.sql</code> in phpMyAdmin.</li>
+              <li>Set DB credentials in <code>config.php</code>.</li>
+              <li>Open <a href="http://localhost/vehicle-rental-system/index.php" target="_blank">http://localhost/vehicle-rental-system/index.php</a></li>
+            </ol>
+            <p class="muted" style="margin-top:16px;">Hosted: <a href="https://2450114.techxp.me/vehicle-rental-system/index.php" target="_blank">https://2450114.techxp.me/vehicle-rental-system/index.php</a></p>
+          </div>
+        </div>
+        
+    </div>
+    <div class="notes-panel" id="notes-9">
+      <div class="notes-label">Subtitles</div>
+      <div class="notes-text">The README explains how to run the project. It requires a local PHP server with PDO MySQL support and a MySQL database. For local setup, place the folder inside htdocs, start Apache and MySQL, import database.sql through phpMyAdmin, and set the database credentials in config.php. The local URL is http://localhost/vehicle-rental-system/index.php. The hosted version is https://2450114.techxp.me/vehicle-rental-system/index.php. The README also summarizes the key feature: Create, list, view, edit, delete, and case-specific validation. Both dates must be real YYYY-MM-DD dates and the return date must be later than the rental start. Records are saved with PDO prepared statements, changes use POST, saved values are escaped before display, and invalid or missing IDs show &quot;Record not found&quot;.</div>
+    </div>
+  </div>
+</section>
+
+
+<section class="slide" data-slide="10">
+  <div class="slide-inner">
+    <div class="topbar">
+      <div class="brand">Case Study 4 · Vehicle Rental Information System</div>
+      <div class="slide-num">10 / 10</div>
+    </div>
+    <div class="content">
+      <div class="file-label">Slide 10 · Summary</div>
+      <h2>Workflow &amp; conclusion</h2>
+      
+        <div class="summary-grid">
+          <div class="summary-card"><div class="k">CREATE</div><div class="v">Add a new record</div><div class="s"><code>create.php</code> → INSERT</div></div>
+          <div class="summary-card"><div class="k">READ</div><div class="v">List & view records</div><div class="s"><code>index.php</code> / <code>view.php</code> → SELECT</div></div>
+          <div class="summary-card"><div class="k">UPDATE</div><div class="v">Edit existing record</div><div class="s"><code>edit.php</code> → UPDATE</div></div>
+          <div class="summary-card"><div class="k">DELETE</div><div class="v">Remove after confirm</div><div class="s"><code>delete.php</code> → DELETE</div></div>
+        </div>
+        <div class="callout" style="margin-top:18px;">
+          <strong>Security/quality:</strong> PDO prepared statements · server-side validation · <code>e()</code> (htmlspecialchars) · <code>getRecordId()</code> · POST-only mutations · PRG redirect.
+        </div>
+        <div class="callout" style="margin-top:10px;">
+          <strong>Case-specific rule:</strong> Both dates must be real YYYY-MM-DD dates and return date must be later than rental start.
+        </div>
+        <p class="closing">Thank you — I am ready for your questions.</p>
+        
+    </div>
+    <div class="notes-panel" id="notes-10">
+      <div class="notes-label">Subtitles</div>
+      <div class="notes-text">To summarize, my Vehicle Rental Information System demonstrates the four main CRUD operations. Create adds a new record. Read displays records on the main page and in the detail view. Update changes an existing record. Delete removes a record after confirmation. The system uses PDO prepared statements for database operations, server-side validation for user input, and htmlspecialchars through the e() helper to safely display values. It also checks IDs with getRecordId() and shows a Record not found message for invalid or missing records. The case-specific rule for this system is: Both dates must be real YYYY-MM-DD dates and return date must be later than rental start. That concludes my presentation. Thank you, and I am ready for your questions.</div>
+    </div>
+  </div>
+</section>
+
+</div>
+<div class="controls">
+  <button id="prevBtn" type="button">← Prev</button>
+  <span id="counter">1 / 10</span>
+  <button id="nextBtn" type="button">Next →</button>
+  <button id="notesBtn" type="button">Toggle notes (N)</button>
+  <span class="hintkeys">Keys: ← → · N notes · F fullscreen</span>
+</div>
+<script>
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  let idx = 0;
+  function show(i) {
+    idx = Math.max(0, Math.min(slides.length - 1, i));
+    slides.forEach((s, k) => s.classList.toggle('active', k === idx));
+    document.getElementById('counter').textContent = (idx + 1) + ' / ' + slides.length;
+  }
+  function next() { show(idx + 1); }
+  function prev() { show(idx - 1); }
+  document.getElementById('nextBtn').addEventListener('click', next);
+  document.getElementById('prevBtn').addEventListener('click', prev);
+  document.getElementById('notesBtn').addEventListener('click', () => {
+    document.querySelectorAll('.notes-panel').forEach(p => p.classList.toggle('hidden'));
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') { e.preventDefault(); next(); }
+    if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); prev(); }
+    if (e.key === 'Home') { e.preventDefault(); show(0); }
+    if (e.key === 'End') { e.preventDefault(); show(slides.length - 1); }
+    if (e.key.toLowerCase() === 'n') {
+      document.querySelectorAll('.notes-panel').forEach(p => p.classList.toggle('hidden'));
+    }
+    if (e.key.toLowerCase() === 'f') {
+      if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(()=>{});
+      else document.exitFullscreen().catch(()=>{});
+    }
+  });
+  show(0);
+</script>
+</body>
+</html>
