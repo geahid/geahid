@@ -9,7 +9,7 @@
   <script src="<?= e(url('guide.js')) ?>"></script>
 </head>
 <body>
-<header><img src="<?= e(url('mark.svg')) ?>" alt=""> Campus Ledger</header>
+<header><img width="42" height="42" loading="lazy" src="<?= e(url('mark.svg')) ?>" alt=""> Campus Ledger</header>
 <main class="home">
   <section>
     <strong>Student portal</strong>
@@ -19,7 +19,7 @@
     <a href="<?= e(url('register.php')) ?>">Create account</a></nav>
     <details><summary>First time here?</summary>Register with a fictional name and a test email. Your list stays empty until a record is assigned to your account.</details>
   </section>
-  <img class="hero" src="<?= e(url('campus.png')) ?>" alt="Clock tower and tree-lined steps at the campus entrance">
+  <img width="550" height="550" class="hero" src="<?= e(url('campus.webp')) ?>" alt="Clock tower and tree-lined steps at the campus entrance">
 </main>
 </body>
 </html>
