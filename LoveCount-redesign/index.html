@@ -1,619 +1,437 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="night">
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="A little romantic world made just for Sheamir 💕 — love letters, memories, photos and surprises."/>
   <title>For Sheamir 💕</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>❤️</text></svg>"/>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,300;0,500;1,400&display=swap" rel="stylesheet"/>
-  <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-    :root {
-      --beat-dur: 1.5s;
-      --rose: #e8185a;
-      --rose-deep: #7a0025;
-    }
-
-    html { scroll-behavior: smooth; }
-
-    body {
-      min-height: 100vh;
-      min-height: 100svh;
-      background:
-        radial-gradient(ellipse at 50% 0%, #2a0010 0%, #120008 50%, #060003 100%),
-        #060003;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      overflow-x: hidden;
-      overflow-y: auto;
-      position: relative;
-      padding: clamp(24px, 5vh, 56px) 16px;
-      gap: clamp(10px, 1.8vh, 18px);
-    }
-
-    /* Cinematic vignette */
-    body::after {
-      content: '';
-      position: fixed; inset: 0;
-      background: radial-gradient(ellipse at center, transparent 52%, rgba(0,0,0,0.55) 100%);
-      pointer-events: none; z-index: 50;
-    }
-
-    /* ── Ambient background ── */
-    .orb {
-      position: fixed; border-radius: 50%; filter: blur(90px);
-      pointer-events: none; z-index: 0;
-      animation: orb-drift 14s ease-in-out infinite alternate;
-    }
-    @keyframes orb-drift {
-      0%   { opacity: 0.12; transform: scale(1)    translate(0, 0); }
-      50%  { opacity: 0.26; transform: scale(1.18) translate(18px, -12px); }
-      100% { opacity: 0.32; transform: scale(1.32) translate(-14px, 16px); }
-    }
-
-    .stars { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
-    .star {
-      position: absolute; border-radius: 50%;
-      background: #ffd9e2;
-      animation: twinkle var(--td, 3s) ease-in-out var(--delay, 0s) infinite;
-    }
-    @keyframes twinkle {
-      0%, 100% { opacity: .08; transform: scale(.8); }
-      50%      { opacity: .85; transform: scale(1.25); }
-    }
-
-    /* Soft floating dust motes for depth */
-    .mote {
-      position: fixed; border-radius: 50%;
-      background: radial-gradient(circle, rgba(255,170,190,.9), rgba(255,120,160,0) 70%);
-      filter: blur(2px);
-      pointer-events: none; z-index: 1;
-      opacity: 0;
-      animation: mote-rise var(--md, 26s) linear var(--delay, 0s) infinite;
-    }
-    @keyframes mote-rise {
-      0%   { transform: translateY(6vh)  translateX(0);      opacity: 0; }
-      12%  { opacity: var(--mo, .25); }
-      50%  { transform: translateY(-50vh) translateX(var(--mx, 30px)); }
-      88%  { opacity: var(--mo, .25); }
-      100% { transform: translateY(-108vh) translateX(calc(var(--mx, 30px) * -1)); opacity: 0; }
-    }
-
-    /* ── Falling petals: outer falls, inner flutters ── */
-    .petal {
-      position: fixed; top: -4vh; pointer-events: none; opacity: 0;
-      animation: petal-fall linear infinite; z-index: 1;
-      will-change: transform;
-    }
-    .petal .flut {
-      display: inline-block;
-      animation: petal-flutter var(--fd, 2.4s) ease-in-out infinite alternate;
-      will-change: transform;
-    }
-    @keyframes petal-fall {
-      0%   { transform: translateY(-6vh);  opacity: 0; }
-      9%   { opacity: var(--po, .9); }
-      88%  { opacity: var(--po, .9); }
-      100% { transform: translateY(112vh); opacity: 0; }
-    }
-    @keyframes petal-flutter {
-      0%   { transform: translateX(-16px) rotate(-18deg) scale(1); }
-      100% { transform: translateX(16px)  rotate(18deg)  scale(1.06); }
-    }
-
-    /* ── Entrance choreography ── */
-    @keyframes enter-up    { from { opacity: 0; transform: translateY(26px); } to { opacity: 1; transform: none; } }
-    @keyframes enter-down  { from { opacity: 0; transform: translateY(-20px); } to { opacity: 1; transform: none; } }
-    @keyframes enter-pop   { 0% { opacity: 0; transform: scale(.7); } 65% { opacity: 1; transform: scale(1.05); } 100% { opacity: 1; transform: scale(1); } }
-
-    /* ── Name ── */
-    .name-banner {
-      position: relative; z-index: 2; text-align: center;
-      animation: enter-down .9s cubic-bezier(.2,.85,.3,1) .15s both;
-    }
-    .for-text {
-      font-family: 'Cormorant Garamond', serif; font-style: italic;
-      font-size: clamp(12px, 2vw, 16px); color: rgba(255,190,170,0.65);
-      letter-spacing: 6px; text-transform: uppercase;
-    }
-    .her-name {
-      font-family: 'Playfair Display', serif;
-      font-size: clamp(34px, 8vw, 66px); font-weight: 700;
-      color: #fff; letter-spacing: 4px; line-height: 1.05;
-      animation: enter-down .9s cubic-bezier(.2,.85,.3,1) .3s both,
-                 name-glow 4.5s ease-in-out 1.4s infinite;
-    }
-    @keyframes name-glow {
-      0%, 100% { text-shadow: 0 0 18px rgba(255,60,80,.75),  0 0 50px rgba(200,10,40,.40); }
-      50%      { text-shadow: 0 0 30px rgba(255,100,130,.95), 0 0 80px rgba(220,20,70,.60); }
-    }
-    .since-text {
-      font-family: 'Cormorant Garamond', serif; font-style: italic;
-      font-size: clamp(11px, 1.8vw, 14px); color: rgba(255,160,150,0.6);
-      letter-spacing: 3px; margin-top: 2px;
-      animation: enter-down .9s cubic-bezier(.2,.85,.3,1) .55s both;
-    }
-
-    /* ── Heart stage: entrance > float > parallax > beat ── */
-    .heart-container { position: relative; z-index: 2; perspective: 900px; }
-
-    .heart-stage { animation: enter-pop 1s cubic-bezier(.2,.9,.25,1.15) .45s both; }
-
-    .heart-float {
-      animation: levitate 6s ease-in-out 1.6s infinite;
-      display: flex; align-items: center; justify-content: center;
-    }
-    @keyframes levitate {
-      0%, 100% { transform: translateY(0); }
-      50%      { transform: translateY(-9px); }
-    }
-
-    .heart-parallax {
-      position: relative;
-      width: min(275px, 64vw, 34vh);
-      aspect-ratio: 200 / 200;
-      transition: transform .35s cubic-bezier(.2,.8,.3,1);
-      transform-style: preserve-3d;
-    }
-
-    /* Realistic double-beat (lub-dub) */
-    .heart-beat {
-      position: absolute; inset: 0;
-      animation: heart-beat var(--beat-dur) ease-in-out infinite;
-      transform-origin: 50% 46%;
-      will-change: transform;
-    }
-    @keyframes heart-beat {
-      0%   { transform: scale(1); }
-      7%   { transform: scale(1.065); }   /* lub */
-      15%  { transform: scale(1.008); }
-      24%  { transform: scale(1.10); }    /* dub */
-      38%  { transform: scale(1); }
-      100% { transform: scale(1); }
-    }
-
-    /* Glow aura synced to the beat */
-    .aura {
-      position: absolute; inset: -14%;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(255,50,95,.42) 0%, rgba(220,15,70,.16) 45%, transparent 72%);
-      filter: blur(26px);
-      animation: aura-beat var(--beat-dur) ease-in-out infinite;
-      pointer-events: none;
-    }
-    @keyframes aura-beat {
-      0%   { opacity: .55; transform: scale(1); }
-      7%   { opacity: .85; transform: scale(1.06); }
-      24%  { opacity: 1;   transform: scale(1.12); }
-      45%  { opacity: .55; transform: scale(1); }
-      100% { opacity: .55; transform: scale(1); }
-    }
-
-    /* Light cast below the heart, breathing with the beat */
-    .ground-glow {
-      position: absolute; left: 8%; right: 8%; bottom: -7%;
-      height: 16%;
-      background: radial-gradient(ellipse at center, rgba(255,60,105,.5) 0%, rgba(200,10,60,.18) 45%, transparent 72%);
-      filter: blur(9px);
-      animation: ground-beat var(--beat-dur) ease-in-out infinite;
-      pointer-events: none;
-    }
-    @keyframes ground-beat {
-      0%, 100% { opacity: .45; transform: scaleX(1); }
-      7%       { opacity: .7;  transform: scaleX(1.06); }
-      24%      { opacity: .85; transform: scaleX(1.12); }
-      45%      { opacity: .45; transform: scaleX(1); }
-    }
-
-    .heart-beat svg {
-      position: relative; width: 100%; height: 100%; display: block;
-      filter: drop-shadow(0 6px 18px rgba(0,0,0,.45));
-    }
-
-    /* Specular sweep across the glossy surface */
-    .sweep { animation: sweep 6.5s ease-in-out infinite; }
-    @keyframes sweep {
-      0%        { transform: translateX(-30px);  opacity: 0; }
-      6%        { opacity: .9; }
-      58%       { transform: translateX(290px);  opacity: .9; }
-      66%, 100% { transform: translateX(330px);  opacity: 0; }
-    }
-
-    /* Mini hearts rising inside the heart (clipped to its shape) */
-    .mini {
-      opacity: 0;
-      animation: mini-rise var(--mdur, 5.5s) linear var(--mdelay, 0s) infinite;
-    }
-    @keyframes mini-rise {
-      0%   { transform: translateY(38px)  scale(.55); opacity: 0; }
-      14%  { opacity: .95; }
-      80%  { opacity: .5; }
-      100% { transform: translateY(-58px) scale(1.1); opacity: 0; }
-    }
-
-    .heart-inner-name {
-      position: absolute; top: 50%; left: 50%;
-      transform: translate(-50%, -54%);
-      text-align: center; pointer-events: none; z-index: 3;
-    }
-    .heart-inner-name span {
-      font-family: 'Playfair Display', serif;
-      font-style: italic;
-      font-size: clamp(13px, 3vw, 20px);
-      color: rgba(255,240,245,0.92);
-      letter-spacing: 2px;
-      text-shadow: 0 0 10px rgba(255,150,180,.85), 0 1px 2px rgba(60,0,15,.8);
-      animation: inner-breathe 3.2s ease-in-out infinite;
-    }
-    @keyframes inner-breathe {
-      0%, 100% { opacity: .82; }
-      50%      { opacity: 1; }
-    }
-
-    /* ── Counter ── */
-    .love-label {
-      z-index: 2; position: relative; text-align: center;
-      font-family: 'Cormorant Garamond', serif; font-style: italic;
-      font-size: clamp(11px, 1.8vw, 14px); color: rgba(255,180,160,0.55);
-      letter-spacing: 3px;
-      animation: enter-up .8s ease .95s both;
-    }
-    .counter-grid {
-      display: grid; grid-template-columns: repeat(4,1fr);
-      gap: clamp(7px,1.8vw,13px); z-index: 2; position: relative;
-      width: min(520px, 95vw);
-    }
-    .counter-card {
-      position: relative;
-      background: linear-gradient(160deg, rgba(200,25,55,.16), rgba(120,5,30,.10) 55%, rgba(60,0,18,.14));
-      border: 1px solid rgba(220,60,80,0.25);
-      border-radius: 14px;
-      padding: clamp(9px,2vw,16px) clamp(5px,1.5vw,10px);
-      text-align: center; backdrop-filter: blur(12px);
-      box-shadow: 0 4px 24px rgba(180,10,40,0.18),
-                  inset 0 1px 0 rgba(255,255,255,0.08),
-                  inset 0 -12px 24px rgba(40,0,10,.25);
-      transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
-      animation: enter-up .7s cubic-bezier(.2,.85,.3,1) var(--cd, 1.05s) both;
-      overflow: hidden;
-    }
-    .counter-card::before {
-      content: '';
-      position: absolute; top: 0; left: -60%; width: 45%; height: 100%;
-      background: linear-gradient(105deg, transparent, rgba(255,255,255,.10), transparent);
-      transform: skewX(-18deg);
-      transition: left .55s ease;
-    }
-    .counter-card:hover { transform: translateY(-5px); border-color: rgba(255,110,140,.5); }
-    .counter-card:hover::before { left: 120%; }
-    .counter-card.tick {
-      animation: card-flash .55s ease;
-    }
-    @keyframes card-flash {
-      0%   { box-shadow: 0 0 26px rgba(255,60,105,.55), inset 0 0 16px rgba(255,90,130,.28), inset 0 1px 0 rgba(255,255,255,.08); border-color: rgba(255,130,160,.85); }
-      100% { box-shadow: 0 4px 24px rgba(180,10,40,.18), inset 0 1px 0 rgba(255,255,255,.08), inset 0 -12px 24px rgba(40,0,10,.25); border-color: rgba(220,60,80,.25); }
-    }
-    .counter-number {
-      font-family: 'Playfair Display', serif; font-size: clamp(24px,5vw,44px);
-      font-weight: 700; color: #fff; line-height: 1.05;
-      letter-spacing: -1px;
-      text-shadow: 0 1px 0 rgba(80,0,20,.9), 0 0 18px rgba(255,70,100,.9);
-      display: inline-block; will-change: transform, opacity;
-    }
-    .counter-word {
-      font-size: clamp(9px,1.4vw,12px); color: rgba(255,180,160,0.75);
-      font-weight: 500; margin-top: 4px; letter-spacing: 2px;
-      text-transform: uppercase; font-family: 'Cormorant Garamond', serif;
-    }
-    .live-dot {
-      display: inline-block; width: 6px; height: 6px; border-radius: 50%;
-      background: #ff4d6d; margin-left: 5px; vertical-align: middle;
-      box-shadow: 0 0 8px #ff2d55;
-      opacity: .25;
-      transition: opacity .12s ease, transform .12s ease;
-    }
-    .live-dot.on { opacity: 1; transform: scale(1.5); }
-
-    .bottom-msg {
-      text-align: center; z-index: 2; position: relative;
-      animation: enter-up .8s ease 1.5s both;
-    }
-    .bottom-msg p {
-      font-family: 'Cormorant Garamond', serif; font-style: italic;
-      font-size: clamp(11px,1.8vw,15px); color: rgba(255,175,155,0.45); letter-spacing: 3px;
-    }
-    .pulse { display: inline-block; animation: hb 1.6s ease-in-out infinite; }
-    @keyframes hb { 0%,100%{transform:scale(1)} 50%{transform:scale(1.4)} }
-
-    /* ── Reduced motion ── */
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        animation-duration: .001s !important;
-        animation-delay: 0s !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: .001s !important;
-      }
-      .star, .mote, .petal { display: none; }
-    }
-  </style>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,300;0,500;1,400&family=Dancing+Script:wght@400;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
 </head>
 <body>
 
+  <!-- ═══════════ WELCOME / LOADER ═══════════ -->
+  <div class="loader" id="loader" role="dialog" aria-label="Welcome screen">
+    <div class="loader-heart" aria-hidden="true">💖</div>
+    <p class="loader-title">For Sheamir</p>
+    <p class="loader-sub">A little world made with love…</p>
+    <button class="btn-primary loader-btn" id="enterBtn" type="button">Enter my heart 💕</button>
+  </div>
+
+  <!-- ═══════════ AMBIENT LAYERS ═══════════ -->
   <div class="orb" style="width:500px;height:500px;background:#900010;top:-150px;left:-150px;animation-delay:0s;"></div>
   <div class="orb" style="width:350px;height:350px;background:#600020;bottom:-100px;right:-100px;animation-delay:3s;"></div>
   <div class="orb" style="width:250px;height:250px;background:#7a0030;top:40%;left:40%;animation-delay:1.5s;"></div>
   <div class="stars" id="stars" aria-hidden="true"></div>
+  <div class="fx-layer" id="fxLayer" aria-hidden="true"></div>
 
-  <!-- Name -->
-  <div class="name-banner">
-    <div class="for-text">With all my love, for</div>
-    <div class="her-name">Sheamir</div>
-    <div class="since-text">💕 Together since May 10, 2025 💕</div>
+  <!-- ═══════════ NAVBAR ═══════════ -->
+  <header class="navbar" id="navbar">
+    <a class="brand" href="#home">💖 For Sheamir</a>
+    <button class="nav-toggle" id="navToggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">☰</button>
+    <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+      <a href="#home" class="nav-link active">Home</a>
+      <a href="#letters" class="nav-link">Love Letters</a>
+      <a href="#photos" class="nav-link">Our Photos</a>
+      <a href="#counter" class="nav-link">Our Love Counter</a>
+      <a href="#memories" class="nav-link">Our Memories</a>
+      <a href="#reasons" class="nav-link">Reasons I Love You</a>
+      <a href="#surprise" class="nav-link">Special Surprise</a>
+      <button class="icon-btn" id="themeToggle" type="button" aria-label="Toggle day and night theme">🌙</button>
+      <button class="icon-btn" id="musicToggle" type="button" aria-label="Toggle music panel">🎵</button>
+    </nav>
+  </header>
+
+  <!-- ═══════════ MUSIC PANEL ═══════════ -->
+  <div class="music-panel glass" id="musicPanel" aria-label="Background music player">
+    <button class="icon-btn" id="musicPlay" type="button" aria-label="Play music">▶</button>
+    <button class="icon-btn" id="musicMute" type="button" aria-label="Mute music">🔊</button>
+    <label class="vol-label" for="musicVolume">Vol</label>
+    <input type="range" id="musicVolume" min="0" max="100" value="55" aria-label="Music volume"/>
   </div>
 
-  <!-- Big Heart -->
-  <div class="heart-container">
-    <div class="heart-stage">
-      <div class="heart-float">
-        <div class="heart-parallax" id="parallax">
-          <div class="ground-glow"></div>
-          <div class="heart-beat">
-            <div class="aura"></div>
-            <svg viewBox="0 0 200 185" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-              <defs>
-                <radialGradient id="hgMain" cx="38%" cy="32%" r="68%">
-                  <stop offset="0%"   stop-color="#ff8fab"/>
-                  <stop offset="25%"  stop-color="#e8185a"/>
-                  <stop offset="60%"  stop-color="#c4003e"/>
-                  <stop offset="100%" stop-color="#7a0025"/>
-                </radialGradient>
-                <radialGradient id="hgShine" cx="35%" cy="28%" r="40%">
-                  <stop offset="0%"   stop-color="rgba(255,230,240,0.55)"/>
-                  <stop offset="100%" stop-color="rgba(255,150,180,0)"/>
-                </radialGradient>
-                <radialGradient id="hgRim" cx="50%" cy="50%" r="50%">
-                  <stop offset="70%"  stop-color="rgba(232,24,90,0)"/>
-                  <stop offset="100%" stop-color="rgba(255,80,120,0.25)"/>
-                </radialGradient>
-                <linearGradient id="hgDepth" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%"   stop-color="rgba(70,0,18,0)"/>
-                  <stop offset="62%"  stop-color="rgba(70,0,18,0.06)"/>
-                  <stop offset="100%" stop-color="rgba(45,0,12,0.5)"/>
-                </linearGradient>
-                <linearGradient id="hgBounce" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%"   stop-color="rgba(255,90,130,0)"/>
-                  <stop offset="100%" stop-color="rgba(255,90,130,0.35)"/>
-                </linearGradient>
-                <clipPath id="heartClip">
-                  <path d="M100,168 C60,140 10,110 10,65 C10,35 35,14 60,14 C75,14 90,22 100,34 C110,22 125,14 140,14 C165,14 190,35 190,65 C190,110 140,140 100,168 Z"/>
-                </clipPath>
-                <filter id="soft" x="-50%" y="-50%" width="200%" height="200%">
-                  <feGaussianBlur stdDeviation="5"/>
-                </filter>
-                <filter id="soft2" x="-50%" y="-50%" width="200%" height="200%">
-                  <feGaussianBlur stdDeviation="3"/>
-                </filter>
-              </defs>
+  <main>
 
-              <!-- Main heart fill -->
-              <path d="M100,168 C60,140 10,110 10,65 C10,35 35,14 60,14 C75,14 90,22 100,34 C110,22 125,14 140,14 C165,14 190,35 190,65 C190,110 140,140 100,168 Z"
-                    fill="url(#hgMain)"/>
+    <!-- ═══════════ 1 · HOME ═══════════ -->
+    <section id="home" class="section hero" aria-label="Home">
+      <div class="name-banner">
+        <p class="for-text">With all my love, for</p>
+        <h1 class="her-name">Sheamir</h1>
+        <p class="since-text">💕 Together since May 10, 2025 💕</p>
+        <p class="romantic-subtitle">You are the answer to every prayer I never knew how to say — welcome to our little universe, built only for you.</p>
+      </div>
 
-              <!-- Depth: darker toward the bottom for volume -->
-              <path d="M100,168 C60,140 10,110 10,65 C10,35 35,14 60,14 C75,14 90,22 100,34 C110,22 125,14 140,14 C165,14 190,35 190,65 C190,110 140,140 100,168 Z"
-                    fill="url(#hgDepth)"/>
-
-              <!-- Bounce light from below -->
-              <path d="M100,168 C60,140 10,110 10,65 C10,35 35,14 60,14 C75,14 90,22 100,34 C110,22 125,14 140,14 C165,14 190,35 190,65 C190,110 140,140 100,168 Z"
-                    fill="url(#hgBounce)" opacity=".5"/>
-
-              <!-- Shine overlay -->
-              <path d="M100,168 C60,140 10,110 10,65 C10,35 35,14 60,14 C75,14 90,22 100,34 C110,22 125,14 140,14 C165,14 190,35 190,65 C190,110 140,140 100,168 Z"
-                    fill="url(#hgShine)"/>
-
-              <!-- Rim glow -->
-              <path d="M100,168 C60,140 10,110 10,65 C10,35 35,14 60,14 C75,14 90,22 100,34 C110,22 125,14 140,14 C165,14 190,35 190,65 C190,110 140,140 100,168 Z"
-                    fill="url(#hgRim)"/>
-
-              <g clip-path="url(#heartClip)">
-                <!-- Soft shadow in the cleft -->
-                <ellipse cx="100" cy="34" rx="30" ry="13" fill="rgba(60,0,16,.42)" filter="url(#soft)"/>
-                <!-- Lower inner shading -->
-                <ellipse cx="100" cy="166" rx="66" ry="26" fill="rgba(50,0,14,.4)" filter="url(#soft)"/>
-
-                <!-- Highlight blob top-left -->
-                <ellipse cx="68" cy="50" rx="22" ry="14" fill="rgba(255,220,235,0.22)" transform="rotate(-30,68,50)"/>
-                <ellipse cx="62" cy="44" rx="10" ry="6"  fill="rgba(255,240,248,0.35)" transform="rotate(-30,62,44)" filter="url(#soft2)"/>
-
-                <!-- Specular sweep -->
-                <g class="sweep">
-                  <rect x="-72" y="-40" width="34" height="270" fill="rgba(255,255,255,.16)" transform="rotate(20 -55 95)"/>
-                </g>
-
-                <!-- Mini hearts rising inside the silhouette -->
-                <text class="mini" x="55"  y="120" font-size="13" style="--mdur:5.2s; --mdelay:0s;">💕</text>
-                <text class="mini" x="95"  y="135" font-size="11" style="--mdur:6.4s; --mdelay:1.2s;">💖</text>
-                <text class="mini" x="135" y="122" font-size="13" style="--mdur:5.8s; --mdelay:2.4s;">💗</text>
-                <text class="mini" x="75"  y="150" font-size="10" style="--mdur:7s;   --mdelay:3.1s;">❤️</text>
-                <text class="mini" x="118" y="152" font-size="10" style="--mdur:6s;   --mdelay:.7s;">🌹</text>
-                <text class="mini" x="150" y="140" font-size="9"  style="--mdur:7.4s; --mdelay:4s;">💓</text>
-                <text class="mini" x="40"  y="140" font-size="9"  style="--mdur:6.8s; --mdelay:2s;">✨</text>
-              </g>
-            </svg>
-
-            <!-- Name inside heart -->
-            <div class="heart-inner-name">
-              <span>forever yours</span>
+      <div class="heart-container">
+        <div class="heart-stage">
+          <div class="heart-float">
+            <div class="heart-parallax" id="heartParallax">
+              <div class="ground-glow"></div>
+              <div class="heart-beat" id="bigHeart" role="button" tabindex="0" aria-label="Tap the heart">
+                <div class="aura"></div>
+                <svg viewBox="0 0 200 185" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <defs>
+                    <radialGradient id="hgMain" cx="38%" cy="32%" r="68%">
+                      <stop offset="0%" stop-color="#ff8fab"/>
+                      <stop offset="25%" stop-color="#e8185a"/>
+                      <stop offset="60%" stop-color="#c4003e"/>
+                      <stop offset="100%" stop-color="#7a0025"/>
+                    </radialGradient>
+                    <radialGradient id="hgShine" cx="35%" cy="28%" r="40%">
+                      <stop offset="0%" stop-color="rgba(255,230,240,0.55)"/>
+                      <stop offset="100%" stop-color="rgba(255,150,180,0)"/>
+                    </radialGradient>
+                    <radialGradient id="hgRim" cx="50%" cy="50%" r="50%">
+                      <stop offset="70%" stop-color="rgba(232,24,90,0)"/>
+                      <stop offset="100%" stop-color="rgba(255,80,120,0.25)"/>
+                    </radialGradient>
+                    <linearGradient id="hgDepth" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="rgba(70,0,18,0)"/>
+                      <stop offset="62%" stop-color="rgba(70,0,18,0.06)"/>
+                      <stop offset="100%" stop-color="rgba(45,0,12,0.5)"/>
+                    </linearGradient>
+                    <linearGradient id="hgBounce" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="rgba(255,90,130,0)"/>
+                      <stop offset="100%" stop-color="rgba(255,90,130,0.35)"/>
+                    </linearGradient>
+                    <clipPath id="heartClip">
+                      <path d="M100,168 C60,140 10,110 10,65 C10,35 35,14 60,14 C75,14 90,22 100,34 C110,22 125,14 140,14 C165,14 190,35 190,65 C190,110 140,140 100,168 Z"/>
+                    </clipPath>
+                    <filter id="soft" x="-50%" y="-50%" width="200%" height="200%">
+                      <feGaussianBlur stdDeviation="5"/>
+                    </filter>
+                    <filter id="soft2" x="-50%" y="-50%" width="200%" height="200%">
+                      <feGaussianBlur stdDeviation="3"/>
+                    </filter>
+                  </defs>
+                  <path d="M100,168 C60,140 10,110 10,65 C10,35 35,14 60,14 C75,14 90,22 100,34 C110,22 125,14 140,14 C165,14 190,35 190,65 C190,110 140,140 100,168 Z" fill="url(#hgMain)"/>
+                  <path d="M100,168 C60,140 10,110 10,65 C10,35 35,14 60,14 C75,14 90,22 100,34 C110,22 125,14 140,14 C165,14 190,35 190,65 C190,110 140,140 100,168 Z" fill="url(#hgDepth)"/>
+                  <path d="M100,168 C60,140 10,110 10,65 C10,35 35,14 60,14 C75,14 90,22 100,34 C110,22 125,14 140,14 C165,14 190,35 190,65 C190,110 140,140 100,168 Z" fill="url(#hgBounce)" opacity=".5"/>
+                  <path d="M100,168 C60,140 10,110 10,65 C10,35 35,14 60,14 C75,14 90,22 100,34 C110,22 125,14 140,14 C165,14 190,35 190,65 C190,110 140,140 100,168 Z" fill="url(#hgShine)"/>
+                  <path d="M100,168 C60,140 10,110 10,65 C10,35 35,14 60,14 C75,14 90,22 100,34 C110,22 125,14 140,14 C165,14 190,35 190,65 C190,110 140,140 100,168 Z" fill="url(#hgRim)"/>
+                  <g clip-path="url(#heartClip)">
+                    <ellipse cx="100" cy="34" rx="30" ry="13" fill="rgba(60,0,16,.42)" filter="url(#soft)"/>
+                    <ellipse cx="100" cy="166" rx="66" ry="26" fill="rgba(50,0,14,.4)" filter="url(#soft)"/>
+                    <ellipse cx="68" cy="50" rx="22" ry="14" fill="rgba(255,220,235,0.22)" transform="rotate(-30,68,50)"/>
+                    <ellipse cx="62" cy="44" rx="10" ry="6" fill="rgba(255,240,248,0.35)" transform="rotate(-30,62,44)" filter="url(#soft2)"/>
+                    <g class="sweep">
+                      <rect x="-72" y="-40" width="34" height="270" fill="rgba(255,255,255,.16)" transform="rotate(20 -55 95)"/>
+                    </g>
+                    <text class="mini" x="55" y="120" font-size="13" style="--mdur:5.2s; --mdelay:0s;">💕</text>
+                    <text class="mini" x="95" y="135" font-size="11" style="--mdur:6.4s; --mdelay:1.2s;">💖</text>
+                    <text class="mini" x="135" y="122" font-size="13" style="--mdur:5.8s; --mdelay:2.4s;">💗</text>
+                    <text class="mini" x="75" y="150" font-size="10" style="--mdur:7s; --mdelay:3.1s;">❤️</text>
+                    <text class="mini" x="118" y="152" font-size="10" style="--mdur:6s; --mdelay:.7s;">🌹</text>
+                    <text class="mini" x="150" y="140" font-size="9" style="--mdur:7.4s; --mdelay:4s;">💓</text>
+                    <text class="mini" x="40" y="140" font-size="9" style="--mdur:6.8s; --mdelay:2s;">✨</text>
+                  </g>
+                </svg>
+                <div class="heart-inner-name"><span>forever yours</span></div>
+              </div>
             </div>
           </div>
         </div>
       </div>
+      <p class="heart-hint">Tap the heart — it beats for you 💗</p>
+
+      <p class="love-label">Our love has been growing for…</p>
+      <div class="counter-grid" aria-label="Relationship time counter">
+        <div class="counter-card" style="--cd:.1s"><div class="counter-number" data-unit="days">000</div><div class="counter-word">Days</div></div>
+        <div class="counter-card" style="--cd:.2s"><div class="counter-number" data-unit="hours">00</div><div class="counter-word">Hours</div></div>
+        <div class="counter-card" style="--cd:.3s"><div class="counter-number" data-unit="minutes">00</div><div class="counter-word">Minutes</div></div>
+        <div class="counter-card" style="--cd:.4s"><div class="counter-number" data-unit="seconds">00</div><span class="live-dot" data-dot></span><div class="counter-word">Seconds</div></div>
+      </div>
+
+      <div class="playful-block reveal">
+        <p class="playful-title">Play with me 🎀</p>
+        <div class="playful-row">
+          <button class="btn-soft" id="hugBtn" type="button">🤗 Send Me a Hug</button>
+          <button class="btn-soft" id="kissBtn" type="button">💋 Kiss Me</button>
+          <button class="btn-soft" id="missBtn" type="button">🥺 I Miss You</button>
+          <button class="btn-soft" id="msgBtn" type="button">💌 Love Message</button>
+          <button class="btn-soft" id="loveQBtn" type="button">❓ Do You Love Me?</button>
+        </div>
+      </div>
+
+      <div class="bottom-msg"><p>Every second with you is a blessing <span class="pulse">💕</span></p></div>
+    </section>
+
+    <!-- ═══════════ 2 · LOVE LETTERS ═══════════ -->
+    <section id="letters" class="section" aria-label="Love letters">
+      <header class="section-head reveal">
+        <span class="section-kicker">💌</span>
+        <h2>All Love Letters</h2>
+        <p>Words written only for you, Sheamir — open one and read slowly.</p>
+        <button class="btn-primary" id="addLetterBtn" type="button">＋ Write a New Letter</button>
+      </header>
+      <div class="letters-grid" id="lettersGrid"></div>
+      <div class="empty-state" id="lettersEmpty" hidden>
+        <span class="empty-emoji">📭</span>
+        <h3>No letters yet…</h3>
+        <p>The first one is waiting to be written.</p>
+        <button class="btn-primary" id="emptyWriteBtn" type="button">Write the first letter 💕</button>
+      </div>
+    </section>
+
+    <!-- Letter reader overlay -->
+    <div class="overlay" id="letterReader" role="dialog" aria-modal="true" aria-label="Reading a love letter">
+      <div class="reader-card glass">
+        <button class="back-btn" id="backToLetters" type="button">← Back to Letters</button>
+        <div class="reader-scroll">
+          <div class="reader-seal" aria-hidden="true">💌</div>
+          <h3 class="reader-title" id="readerTitle"></h3>
+          <p class="reader-date" id="readerDate"></p>
+          <div class="reader-body" id="readerBody"></div>
+        </div>
+        <div class="reader-actions">
+          <button class="btn-soft" id="skipTypingBtn" type="button">✨ Show full letter</button>
+          <button class="btn-soft" id="editLetterBtn" type="button">✏️ Edit</button>
+          <button class="btn-soft btn-danger" id="deleteLetterBtn" type="button">🗑️ Delete</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Letter form overlay -->
+    <div class="overlay" id="letterForm" role="dialog" aria-modal="true" aria-label="Letter form">
+      <form class="form-card glass" id="letterFormEl">
+        <h3 id="lfHeading">Write a New Letter</h3>
+        <label>Title<input id="lfTitle" type="text" required maxlength="80" placeholder="My First Love Letter"/></label>
+        <label>Date<input id="lfDate" type="date" required/></label>
+        <label>Preview (shown on the envelope)<input id="lfPreview" type="text" maxlength="140" placeholder="A short line that makes her curious…"/></label>
+        <label>Your letter<textarea id="lfBody" rows="9" required placeholder="Dear Sheamir…"></textarea></label>
+        <div class="form-actions">
+          <button class="btn-primary" type="submit">💾 Save Letter</button>
+          <button class="btn-ghost" id="lfCancel" type="button">Cancel</button>
+        </div>
+      </form>
+    </div>
+
+    <!-- ═══════════ 3 · PHOTOS ═══════════ -->
+    <section id="photos" class="section" aria-label="Photo gallery">
+      <header class="section-head reveal">
+        <span class="section-kicker">📸</span>
+        <h2>Our Photos</h2>
+        <p>Every picture is a moment I want to keep forever.</p>
+        <label class="btn-primary upload-btn" for="photoInput">📷 Upload Photos</label>
+        <input id="photoInput" type="file" accept="image/*" multiple hidden/>
+      </header>
+      <div class="photo-grid" id="photoGrid"></div>
+      <div class="empty-state" id="photosEmpty" hidden>
+        <span class="empty-emoji">🌸</span>
+        <h3>No photos yet…</h3>
+        <p>Upload your first memory and watch this album come alive.</p>
+        <label class="btn-primary upload-btn" for="photoInput">Upload your first photo 📷</label>
+      </div>
+    </section>
+
+    <!-- Lightbox -->
+    <div class="overlay lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer">
+      <button class="lb-close icon-btn" id="lbClose" type="button" aria-label="Close">✕</button>
+      <button class="lb-nav lb-prev" id="lbPrev" type="button" aria-label="Previous photo">‹</button>
+      <figure class="lb-figure">
+        <img id="lbImg" alt=""/>
+        <figcaption class="lb-caption glass">
+          <h4 id="lbCaption"></h4>
+          <p class="lb-date" id="lbDate"></p>
+          <p class="lb-desc" id="lbDesc"></p>
+        </figcaption>
+      </figure>
+      <button class="lb-nav lb-next" id="lbNext" type="button" aria-label="Next photo">›</button>
+      <div class="lb-actions">
+        <button class="btn-soft" id="lbEdit" type="button">✏️ Edit details</button>
+        <button class="btn-soft btn-danger" id="lbDelete" type="button">🗑️ Delete</button>
+      </div>
+    </div>
+
+    <!-- Photo details form -->
+    <div class="overlay" id="photoForm" role="dialog" aria-modal="true" aria-label="Photo details form">
+      <form class="form-card glass" id="photoFormEl">
+        <h3>Photo Details</h3>
+        <label>Caption<input id="pfCaption" type="text" maxlength="80" placeholder="Our sunset walk…"/></label>
+        <label>Date<input id="pfDate" type="date"/></label>
+        <label>Description<textarea id="pfDesc" rows="4" maxlength="400" placeholder="What was happening in this moment…"></textarea></label>
+        <div class="form-actions">
+          <button class="btn-primary" type="submit">💾 Save</button>
+          <button class="btn-ghost" id="pfCancel" type="button">Cancel</button>
+        </div>
+      </form>
+    </div>
+
+    <!-- ═══════════ 4 · LOVE COUNTER ═══════════ -->
+    <section id="counter" class="section" aria-label="Interactive love counter">
+      <header class="section-head reveal">
+        <span class="section-kicker">❤️</span>
+        <h2>Our Love Counter</h2>
+        <p>Every second with you counts — live, right now.</p>
+      </header>
+      <div class="counter-grid big reveal" aria-label="Live relationship counter">
+        <div class="counter-card"><div class="counter-number" data-unit="days">000</div><div class="counter-word">Days</div></div>
+        <div class="counter-card"><div class="counter-number" data-unit="hours">00</div><div class="counter-word">Hours</div></div>
+        <div class="counter-card"><div class="counter-number" data-unit="minutes">00</div><div class="counter-word">Minutes</div></div>
+        <div class="counter-card"><div class="counter-number" data-unit="seconds">00</div><span class="live-dot" data-dot></span><div class="counter-word">Seconds</div></div>
+      </div>
+
+      <div class="love-more glass reveal">
+        <h3>How much do I love you?</h3>
+        <p class="love-more-sub">Press the button and watch it grow — it never stops.</p>
+        <button class="love-btn" id="loveBtn" type="button">❤️ I Love You!</button>
+        <p class="love-total">Love sent to Sheamir: <strong id="loveTotal">0</strong></p>
+        <p class="love-msg" id="loveMsg" aria-live="polite">Tap to send your first reason 💗</p>
+        <button class="btn-ghost btn-tiny" id="resetLoveBtn" type="button">Reset count</button>
+      </div>
+    </section>
+
+    <!-- ═══════════ 5 · MEMORIES ═══════════ -->
+    <section id="memories" class="section" aria-label="Our memories timeline">
+      <header class="section-head reveal">
+        <span class="section-kicker">🌷</span>
+        <h2>Our Memories</h2>
+        <p>The story of us — one day at a time. Add your own, any time.</p>
+        <button class="btn-primary" id="addMemoryBtn" type="button">＋ Add a Memory</button>
+      </header>
+      <div class="timeline" id="timeline"></div>
+      <div class="empty-state" id="timelineEmpty" hidden>
+        <span class="empty-emoji">🌷</span>
+        <h3>Your timeline is waiting</h3>
+        <p>Add the first memory of your story together.</p>
+      </div>
+    </section>
+
+    <!-- Memory form -->
+    <div class="overlay" id="memoryForm" role="dialog" aria-modal="true" aria-label="Memory form">
+      <form class="form-card glass" id="memoryFormEl">
+        <h3 id="mfHeading">Add a Memory</h3>
+        <label>Title<input id="mfTitle" type="text" required maxlength="80" placeholder="Our first movie date…"/></label>
+        <label>Date<input id="mfDate" type="date" required/></label>
+        <label>Type
+          <select id="mfType">
+            <option value="moment">🌷 Special moment</option>
+            <option value="milestone">⭐ Milestone</option>
+            <option value="beginning">🌹 Beginning</option>
+            <option value="future">🌙 Future dream</option>
+          </select>
+        </label>
+        <label>Description<textarea id="mfDesc" rows="4" maxlength="500" placeholder="Tell the story…"></textarea></label>
+        <label class="file-label">Photo (optional)<input id="mfPhoto" type="file" accept="image/*"/></label>
+        <p class="form-hint" id="mfPhotoHint"></p>
+        <div class="form-actions">
+          <button class="btn-primary" type="submit">💾 Save Memory</button>
+          <button class="btn-ghost" id="mfCancel" type="button">Cancel</button>
+        </div>
+      </form>
+    </div>
+
+    <!-- ═══════════ 6 · REASONS ═══════════ -->
+    <section id="reasons" class="section" aria-label="Reasons why I love you">
+      <header class="section-head reveal">
+        <span class="section-kicker">💗</span>
+        <h2>Reasons I Love You</h2>
+        <p>If I start, I might never stop — so I made a list.</p>
+      </header>
+      <div class="reason-wrap reveal">
+        <div class="reason-card glass" id="reasonCard" aria-live="polite">
+          <span class="reason-emoji" aria-hidden="true">💘</span>
+          <p class="reason-text" id="reasonText">Press the button and discover a new reason why you're my favorite person…</p>
+          <p class="reason-progress" id="reasonProgress">0 of 32 discovered</p>
+        </div>
+        <button class="btn-primary reason-btn" id="reasonBtn" type="button">Give me a reason 💗</button>
+      </div>
+    </section>
+
+    <!-- ═══════════ 7 · SURPRISE ═══════════ -->
+    <section id="surprise" class="section" aria-label="Special surprise">
+      <header class="section-head reveal">
+        <span class="section-kicker">🎁</span>
+        <h2>Special Surprise</h2>
+        <p>I hid something just for you, Sheamir…</p>
+      </header>
+      <div class="surprise-wrap reveal">
+        <button class="gift-btn" id="surpriseBtn" type="button" aria-label="Open your surprise">
+          <span class="gift-box" aria-hidden="true">🎁</span>
+          <span class="gift-label">Open Your Surprise</span>
+        </button>
+        <p class="surprise-hint">Are you ready? 💕</p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ═══════════ SURPRISE OVERLAY ═══════════ -->
+  <div class="overlay surprise-overlay" id="surpriseOverlay" role="dialog" aria-modal="true" aria-label="Your surprise">
+    <div class="surprise-card glass">
+      <div class="gift-anim" id="giftAnim" aria-hidden="true">🎁</div>
+      <h2 class="surprise-title">For You, Sheamir 💌</h2>
+      <p class="surprise-msg">Every day with you feels like a gift I didn't earn but will always cherish.
+        Thank you for your smile, your voice, your patience, and for choosing me.
+        This whole little world exists because you exist — and because on May 10, 2025, our story began.</p>
+      <p class="surprise-final">“No matter how many times I live this life, I will always find my way back to you.”</p>
+      <button class="btn-primary" id="closeSurprise" type="button">Forever yours 💕</button>
     </div>
   </div>
 
-  <!-- Counter -->
-  <div class="love-label">Our love has been growing for...</div>
-  <div class="counter-grid">
-    <div class="counter-card" style="--cd:1.05s"><div class="counter-number" id="days">000</div><div class="counter-word">Days</div></div>
-    <div class="counter-card" style="--cd:1.15s"><div class="counter-number" id="hours">00</div><div class="counter-word">Hours</div></div>
-    <div class="counter-card" style="--cd:1.25s"><div class="counter-number" id="minutes">00</div><div class="counter-word">Minutes</div></div>
-    <div class="counter-card" style="--cd:1.35s"><div class="counter-number" id="seconds">00</div><span class="live-dot" id="liveDot"></span><div class="counter-word">Seconds</div></div>
+  <!-- ═══════════ PLAYFUL MODALS ═══════════ -->
+  <div class="overlay hug-overlay" id="hugOverlay" role="dialog" aria-modal="true" aria-label="Hug">
+    <div class="hug-card">
+      <span class="hug-emoji" aria-hidden="true">🤗</span>
+      <p class="hug-msg">Hug sent! Consider yourself tightly held — I'm not letting go.</p>
+      <button class="btn-primary" id="hugClose" type="button">Squeeze back 💕</button>
+    </div>
   </div>
 
-  <div class="bottom-msg"><p>Every second with you is a blessing <span class="pulse">💕</span></p></div>
+  <div class="overlay" id="loveQModal" role="dialog" aria-modal="true" aria-label="Do you love me?">
+    <div class="form-card glass love-q-card">
+      <h3 id="lqQuestion">Do you love me? 💗</h3>
+      <div class="love-q-buttons" id="lqButtons">
+        <button class="btn-primary" id="lqYes1" type="button">YES</button>
+        <button class="btn-primary" id="lqYes2" type="button">YES</button>
+      </div>
+      <p class="love-q-response" id="lqResponse" aria-live="polite"></p>
+      <button class="btn-ghost" id="lqClose" type="button">Close</button>
+    </div>
+  </div>
 
-  <script>
-    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  <div class="overlay" id="missModal" role="dialog" aria-modal="true" aria-label="I miss you">
+    <div class="form-card glass miss-card">
+      <span class="miss-emoji" aria-hidden="true">🥺</span>
+      <h3>I miss you too…</h3>
+      <p>I miss you in the quiet moments, in the songs that play too late, in every star I wish on.
+        Until I can hold you again, I'm sending all my hugs through this screen.
+        Come back to my arms soon? 💕</p>
+      <button class="btn-primary" id="missClose" type="button">Until then… 💗</button>
+    </div>
+  </div>
 
-    /* ── Twinkling stars ── */
-    const starsEl = document.getElementById('stars');
-    for (let i = 0; i < 70; i++) {
-      const s = document.createElement('div');
-      s.className = 'star';
-      const size = (1 + Math.random() * 2.2).toFixed(1);
-      s.style.width = size + 'px';
-      s.style.height = size + 'px';
-      s.style.left = (Math.random() * 100) + '%';
-      s.style.top = (Math.random() * 100) + '%';
-      s.style.setProperty('--td', (2.2 + Math.random() * 3.5).toFixed(2) + 's');
-      s.style.setProperty('--delay', (Math.random() * 5).toFixed(2) + 's');
-      starsEl.appendChild(s);
-    }
+  <div class="overlay" id="secretModal" role="dialog" aria-modal="true" aria-label="Secret message">
+    <div class="form-card glass secret-card">
+      <span class="secret-emoji" aria-hidden="true">💗</span>
+      <h3>You found my hidden heart!</h3>
+      <p>So here's a secret: I've loved you since May 10, 2025 — and I'll keep loving you long after the stars burn out. This corner is yours forever. 🌙</p>
+      <button class="btn-primary" id="secretClose" type="button">Our secret 💕</button>
+    </div>
+  </div>
 
-    /* ── Floating dust motes ── */
-    if (!reduceMotion) {
-      for (let i = 0; i < 14; i++) {
-        const m = document.createElement('div');
-        m.className = 'mote';
-        const size = (4 + Math.random() * 9).toFixed(1);
-        m.style.width = size + 'px';
-        m.style.height = size + 'px';
-        m.style.left = (Math.random() * 100) + '%';
-        m.style.bottom = '-4vh';
-        m.style.setProperty('--md', (20 + Math.random() * 22).toFixed(1) + 's');
-        m.style.setProperty('--delay', (Math.random() * 24).toFixed(1) + 's');
-        m.style.setProperty('--mx', (Math.random() * 70 - 35).toFixed(0) + 'px');
-        m.style.setProperty('--mo', (0.1 + Math.random() * 0.22).toFixed(2));
-        document.body.appendChild(m);
-      }
-    }
+  <!-- Generic confirm -->
+  <div class="overlay" id="confirmModal" role="dialog" aria-modal="true" aria-label="Confirm">
+    <div class="form-card glass confirm-card">
+      <h3>Are you sure? 💔</h3>
+      <p id="confirmMsg"></p>
+      <div class="form-actions">
+        <button class="btn-primary btn-danger-solid" id="confirmYes" type="button">Yes, do it</button>
+        <button class="btn-ghost" id="confirmNo" type="button">No, keep it</button>
+      </div>
+    </div>
+  </div>
 
-    /* ── Fluttering petals ── */
-    if (!reduceMotion) {
-      ['💕','🌹','❤️','💖','🌸','💗'].forEach(emoji => {
-        for (let i = 0; i < 2; i++) {
-          const p = document.createElement('div');
-          p.className = 'petal';
-          const flut = document.createElement('span');
-          flut.className = 'flut';
-          flut.textContent = emoji;
-          p.appendChild(flut);
-          p.style.left = (Math.random() * 100) + '%';
-          p.style.fontSize = (10 + Math.random() * 11) + 'px';
-          p.style.setProperty('--po', (0.5 + Math.random() * 0.45).toFixed(2));
-          p.style.setProperty('--fd', (1.8 + Math.random() * 1.8).toFixed(2) + 's');
-          p.style.animationDuration = (11 + Math.random() * 12) + 's';
-          p.style.animationDelay = (-Math.random() * 20) + 's';
-          document.body.appendChild(p);
-        }
-      });
-    }
+  <!-- Footer with hidden heart -->
+  <footer class="site-footer">
+    <p>Made with all my love for Sheamir ·
+      <button class="secret-heart" id="secretHeart" type="button" aria-label="A hidden heart">💗</button>
+      · Since May 10, 2025</p>
+  </footer>
 
-    /* ── Mouse parallax tilt ── */
-    const parallax = document.getElementById('parallax');
-    if (!reduceMotion && window.matchMedia('(hover: hover)').matches) {
-      window.addEventListener('mousemove', (e) => {
-        const x = (e.clientX / window.innerWidth  - 0.5) * 2;
-        const y = (e.clientY / window.innerHeight - 0.5) * 2;
-        parallax.style.transform =
-          `perspective(900px) rotateY(${(x * 7).toFixed(2)}deg) rotateX(${(-y * 7).toFixed(2)}deg) translate(${(x * 8).toFixed(1)}px, ${(y * 6).toFixed(1)}px)`;
-      }, { passive: true });
-    }
+  <!-- Toast host -->
+  <div class="toast-host" id="toastHost" aria-live="polite"></div>
 
-    /* ── Counter ── */
-    const START = new Date('2025-05-10T00:00:00');
-    const ids = ['days', 'hours', 'minutes', 'seconds'];
-    const els = ids.map(id => document.getElementById(id));
-    const cards = els.map(el => el.closest('.counter-card'));
-    const liveDot = document.getElementById('liveDot');
-    const prev = ['','','',''];
-    let dotTimer = null;
-
-    const pad = (n, len = 2) => String(n).padStart(len, '0');
-
-    function rawSeconds() {
-      return Math.max(0, Math.floor((Date.now() - START) / 1000));
-    }
-    function toParts(total) {
-      return [
-        Math.floor(total / 86400),
-        Math.floor((total % 86400) / 3600),
-        Math.floor((total % 3600) / 60),
-        total % 60
-      ];
-    }
-
-    function flipNum(el) {
-      if (!el.animate) return;
-      el.animate([
-        { transform: 'translateY(-45%) scale(.92)', opacity: 0, filter: 'blur(3px)' },
-        { transform: 'translateY(0) scale(1)',      opacity: 1, filter: 'blur(0)' }
-      ], { duration: 340, easing: 'cubic-bezier(.2,.85,.3,1.05)' });
-    }
-
-    function flashCard(card) {
-      card.classList.remove('tick');
-      void card.offsetWidth; /* restart animation */
-      card.classList.add('tick');
-      setTimeout(() => card.classList.remove('tick'), 600);
-    }
-
-    function blinkDot() {
-      liveDot.classList.add('on');
-      clearTimeout(dotTimer);
-      dotTimer = setTimeout(() => liveDot.classList.remove('on'), 160);
-    }
-
-    function render(parts, live) {
-      parts.forEach((val, i) => {
-        const txt = pad(val, i === 0 ? 3 : 2);
-        if (els[i].textContent === txt) return;
-        const first = prev[i] === '';
-        els[i].textContent = txt;
-        if (live && !first) {
-          flipNum(els[i]);
-          if (i < 3) flashCard(cards[i]);
-          if (i === 3) blinkDot();
-        }
-        prev[i] = txt;
-      });
-    }
-
-    function startTicking() {
-      render(toParts(rawSeconds()), false);
-      setInterval(() => render(toParts(rawSeconds()), true), 1000);
-    }
-
-    if (reduceMotion) {
-      startTicking();
-    } else {
-      /* Count-up entrance: roll from 0 to the real value */
-      const target = rawSeconds();
-      const duration = 1600;
-      const t0 = performance.now();
-      const easeOut = t => 1 - Math.pow(1 - t, 3);
-      (function frame(now) {
-        const p = Math.min(1, (now - t0) / duration);
-        render(toParts(Math.floor(easeOut(p) * target)), false);
-        if (p < 1) requestAnimationFrame(frame);
-        else startTicking();
-      })(performance.now());
-      setTimeout(() => { if (prev[0] === '') startTicking(); }, duration + 1500); /* safety */
-    }
-  </script>
+  <script src="app.js"></script>
 </body>
 </html>

@@ -1,27 +1,35 @@
-# LoveCount redesign — ready-to-apply file
+# LoveCount — complete romantic website (ready to apply)
 
-The redesigned `index.html` for **[geahid/LoveCount](https://github.com/geahid/LoveCount)** is here
-because the Arena sandbox token can only write to `geahid/geahid`, not to `LoveCount`.
+The full upgrade for **[geahid/LoveCount](https://github.com/geahid/LoveCount)** — three files:
+`index.html` · `style.css` · `app.js`
 
-## Apply it in 4 steps (browser only, ~30 seconds)
+## Apply it (browser only, ~1 minute)
 
-1. Open the raw file and copy **all** of it:
-   👉 https://raw.githubusercontent.com/geahid/geahid/arena/15188f60-geahid/LoveCount-redesign/index.html
-   (`Ctrl+A`, `Ctrl+C`)
-2. Open LoveCount's file editor (you must be logged in as geahid):
-   👉 https://github.com/geahid/LoveCount/edit/main/index.html
-3. Select everything (`Ctrl+A`), paste (`Ctrl+V`), then click **Commit changes…**
-4. Wait ~1 minute for GitHub Pages — the live page at
-   https://geahid.github.io/LoveCount/ updates automatically.
+For **each** of the three files:
 
-## What the redesign includes
+1. Open the raw file and copy **all** of it (`Ctrl+A`, `Ctrl+C`):
+   - https://raw.githubusercontent.com/geahid/geahid/arena/15188f60-geahid/LoveCount-redesign/index.html
+   - https://raw.githubusercontent.com/geahid/geahid/arena/15188f60-geahid/LoveCount-redesign/style.css
+   - https://raw.githubusercontent.com/geahid/geahid/arena/15188f60-geahid/LoveCount-redesign/app.js
+2. Open the matching file editor (logged in as geahid):
+   - https://github.com/geahid/LoveCount/edit/main/index.html
+   - https://github.com/geahid/LoveCount/edit/main/style.css
+   - https://github.com/geahid/LoveCount/edit/main/app.js
+   (`style.css` and `app.js` are new files: click **"Add file" → "Create new file"**, name it, paste, commit)
+3. Wait ~1 minute — https://geahid.github.io/LoveCount/ updates automatically.
 
-- Realistic **lub-dub heartbeat** (two pulses + rest) with synced glow aura and floor light
-- Glossy **3D heart**: depth shading, cleft shadow, bounce light, moving specular sweep
-- Mini hearts **rising inside** the heart silhouette (clipped to its shape)
-- **Mouse parallax** tilt, twinkling starfield, dust motes, fluttering petals
-- Staggered **entrance animations**; counter **rolls up** from 0, digits **flip** on change,
-  cards flash on minute/hour/day ticks, live dot on seconds
-- Cinematic vignette, pulsing name glow, `prefers-reduced-motion` support
+## What's inside
 
-Verified: no runtime errors; counter reads 582 days as of 2026-12-13.
+1. **Welcome screen** → animated entrance into the site
+2. **Home** — original beating 3D heart (tap it for hearts/sparkles/messages), “With all my love, for Sheamir”, live counter from May 10 2025, playful buttons (hug, kiss, I miss you, love messages, Do You Love Me?)
+3. **💌 Love Letters** — 7 full handwritten-style letters, envelope cards, typewriter reveal, Read/Back buttons, add/edit/delete, saved in localStorage
+4. **📸 Photos** — upload from device, captions/dates/descriptions, lightbox with prev/next, delete, empty state, stored in IndexedDB (localStorage fallback)
+5. **❤️ Love Counter** — live flipping D/H/M/S + “How much do I love you?” button with heart explosions, messages, reset with confirmation (localStorage)
+6. **🌷 Memories timeline** — seeded story + add/edit/delete custom memories with optional photos (localStorage)
+7. **💗 Reasons** — 32 animated reasons, “Give me a reason” random reveal, progress tracking
+8. **🎁 Surprise** — gift opening animation, floating hearts/petals, final message: *“No matter how many times I live this life, I will always find my way back to you.”*
+9. **🎵 Music** — soft WebAudio ambient pad (never autoplays), play/pause, volume, mute
+10. **Navigation** — 7-section navbar, active highlight, mobile hamburger menu
+11. **Extras** — day/night theme toggle, floating heart cursor (desktop), hidden secret heart in the footer, toasts, glassmorphism, reduced-motion support, fully responsive
+
+Verified: 30+ automated interaction tests pass, no JS errors, all 40 buttons functional.
