@@ -45,7 +45,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <link rel="stylesheet" href="<?= e(url('style.css')) ?>">
-    <title>Register</title>
+    <meta name="description" content="Create a Campus Ledger account with a test email to access assigned student records.">
+    <title>Register | Campus Ledger</title>
 </head>
 <body>
 <main class="card">

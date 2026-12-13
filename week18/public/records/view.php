@@ -33,7 +33,8 @@ if (!$record) {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <link rel="stylesheet" href="<?= e(url('style.css')) ?>">
-    <title>View Student Record</title>
+    <meta name="description" content="Review the name, contact address and year level for one assigned student.">
+    <title>View Student Record | Campus Ledger</title>
 </head>
 <body>
 <main class="card">

@@ -9,7 +9,8 @@ require_login();
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <link rel="stylesheet" href="<?= e(url('style.css')) ?>">
-    <title>Dashboard</title>
+    <meta name="description" content="Manage your Campus Ledger account and open your student list.">
+    <title>Dashboard | Campus Ledger</title>
 </head>
 <body>
 <main class="card">

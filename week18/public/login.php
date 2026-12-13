@@ -80,7 +80,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <link rel="stylesheet" href="<?= e(url('style.css')) ?>">
-    <title>Login</title>
+    <meta name="description" content="Sign in to Campus Ledger to open your personal dashboard and review student records.">
+    <title>Login | Campus Ledger</title>
 </head>
 <body>
 <main class="card">

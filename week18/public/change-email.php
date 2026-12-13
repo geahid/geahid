@@ -35,7 +35,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <link rel="stylesheet" href="<?= e(url('style.css')) ?>">
-    <title>Change Email</title>
+    <meta name="description" content="Update the email address you use to sign in to Campus Ledger.">
+    <title>Change Email | Campus Ledger</title>
 </head>
 <body>
 <main class="card">

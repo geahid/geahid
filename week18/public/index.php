@@ -4,6 +4,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Access your Campus Ledger student portal to review assigned records and year levels, or create your first account.">
+  <link rel="canonical" href="<?= e(url()) ?>">
+  <meta property="og:title" content="Campus Ledger | Student records">
+  <meta property="og:description" content="Access your Campus Ledger student portal to review assigned records and year levels, or create your first account.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="<?= e(url()) ?>">
+  <meta property="og:image" content="<?= e(url('campus-share.png')) ?>">
+  <meta property="og:image:alt" content="Campus clock tower and entrance steps">
   <title>Campus Ledger | Student records</title>
   <link rel="stylesheet" href="<?= e(url('style.css')) ?>">
   <script defer src="<?= e(url('guide.js')) ?>"></script>

@@ -21,7 +21,8 @@ $records = $stmt->fetchAll();
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <link rel="stylesheet" href="<?= e(url('style.css')) ?>">
-    <title>My Records</title>
+    <meta name="description" content="Browse the names and email addresses assigned to your account.">
+    <title>My Records | Campus Ledger</title>
 </head>
 <body>
 <main class="card">
